@@ -32,59 +32,77 @@ function ProductPreview({ product }: { product: Product }) {
 
   if (media.screenshot) {
     return (
-      <div className="relative overflow-hidden rounded-[28px] border border-glow/18 bg-gradient-to-br from-[#0c1929] via-[#081522] to-[#0d2527] p-3 shadow-[0_35px_100px_rgba(0,0,0,.42)] md:p-4">
-        <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-glow/10 blur-[70px]" />
-        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#07111f]/95">
-          <img src={media.screenshot} alt={`${product.name} application screenshot`} className="block h-auto w-full" />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07111f]/25 via-transparent to-transparent" />
+      <div className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white/80 p-3 shadow-glass backdrop-blur-xl md:p-4">
+        <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-indigo-500/10 blur-[70px]" />
+        <div className="relative overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-sm">
+          <img
+            src={media.screenshot}
+            alt={`${product.name} application screenshot`}
+            className="block h-auto w-full object-cover"
+          />
         </div>
       </div>
     )
   }
 
   return (
-    <div className="relative overflow-hidden rounded-[28px] border border-glow/18 bg-gradient-to-br from-[#0c1929] via-[#081522] to-[#0d2527] p-4 shadow-[0_35px_100px_rgba(0,0,0,.42)] md:p-5">
-      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-glow/10 blur-[70px]" />
-      <div className="relative rounded-2xl border border-white/8 bg-[#07111f]/95 p-4 md:p-5">
-        <div className="flex items-center justify-between gap-4 border-b border-white/7 pb-4">
+    <div className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white/80 p-5 shadow-glass backdrop-blur-xl">
+      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-indigo-500/10 blur-[70px]" />
+      <div className="relative rounded-2xl border border-slate-200/70 bg-white p-5 shadow-sm">
+        <div className="flex items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
-            <div className="h-2 w-24 rounded-full bg-glow/70" />
-            <div className="mt-2 h-1.5 w-16 rounded-full bg-white/10" />
+            <div className="h-2 w-24 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500" />
+            <div className="mt-2 h-1.5 w-16 rounded-full bg-slate-200" />
           </div>
-          <span className="rounded-lg border border-glow/15 bg-glow/[.08] px-2.5 py-1 text-[10px] font-semibold tracking-wider text-glow">AI INSIGHT</span>
+          <span className="rounded-full border border-indigo-100 bg-indigo-50 px-2.5 py-1 text-[10px] font-bold tracking-wider text-indigo-700">
+            AI ENGINE TELEMETRY
+          </span>
         </div>
 
-        <div className="mt-4 grid grid-cols-3 gap-2.5">
-          {[['HEALTH','86%'],['SIGNALS','34'],['ALERTS','12']].map(([label,value]) => (
-            <div key={label} className="rounded-xl border border-white/6 bg-white/[.03] p-3">
-              <p className="text-[9px] tracking-wider text-white/28">{label}</p>
-              <p className="mt-2 text-lg font-semibold">{value}</p>
+        <div className="mt-5 grid grid-cols-3 gap-3">
+          {[
+            ['HEALTH', '98.4%'],
+            ['SIGNALS', '42'],
+            ['CONFIDENCE', 'High'],
+          ].map(([label, value]) => (
+            <div key={label} className="rounded-xl border border-slate-100 bg-slate-50/70 p-3 text-center">
+              <p className="text-[10px] font-mono font-semibold tracking-wider text-slate-400">{label}</p>
+              <p className="mt-1 text-base font-extrabold text-slate-900">{value}</p>
             </div>
           ))}
         </div>
 
-        <div className="mt-3 rounded-xl border border-white/6 bg-white/[.025] p-4">
-          <div className="flex items-center justify-between">
-            <div><p className="text-[10px] uppercase tracking-wider text-white/30">Performance trend</p><p className="mt-1 text-sm font-medium">{product.name}</p></div>
-            <span className="text-[10px] text-glow">Live signal</span>
-          </div>
-          <div className="mt-5 flex h-40 items-end gap-2">
-            {[31,48,42,62,55,72,67,81,76,89,84,94].map((height, index) => (
-              <div key={index} className="flex-1 rounded-t-sm border-t border-glow/20 bg-gradient-to-t from-glow/[.04] to-glow/25" style={{ height: `${height}%` }} />
-            ))}
-          </div>
+        <div className="mt-4 flex h-32 items-end gap-2 rounded-xl border border-slate-100 bg-slate-50/50 p-4">
+          {[35, 52, 45, 68, 62, 85, 78, 92, 86, 95].map((height, i) => (
+            <div
+              key={i}
+              className="flex-1 rounded-t-sm bg-gradient-to-t from-indigo-500/40 to-cyan-400/80"
+              style={{ height: `${height}%` }}
+            />
+          ))}
         </div>
 
-        <div className="mt-3 grid grid-cols-[1fr_auto] gap-3">
-          <div className="rounded-xl border border-white/6 bg-white/[.025] p-3"><div className="h-1.5 w-28 rounded bg-white/10"/><div className="mt-3 h-1.5 w-4/5 rounded bg-white/5"/><div className="mt-2 h-1.5 w-3/5 rounded bg-white/5"/></div>
-          <div className="flex w-24 items-center justify-center rounded-xl border border-glow/10 bg-glow/[.06] text-glow"><BarChart3 size={24}/></div>
+        <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
+          <div className="space-y-1">
+            <div className="h-2 w-32 rounded-full bg-slate-300" />
+            <div className="h-1.5 w-20 rounded-full bg-slate-200" />
+          </div>
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+            <BarChart3 size={20} />
+          </div>
         </div>
       </div>
     </div>
   )
 }
 
-export function ProductDetailClient({ product, related }: { product: Product; related: Product[] }) {
+export function ProductDetailClient({
+  product,
+  related,
+}: {
+  product: Product
+  related: Product[]
+}) {
   useEffect(() => {
     trackEvent('product_view', { product: product.slug, path: `/products/${product.slug}` })
   }, [product.slug])
@@ -98,114 +116,255 @@ export function ProductDetailClient({ product, related }: { product: Product; re
   const appIsReady = Boolean(resolvedAppUrl && resolvedAppUrl !== '#')
 
   return (
-    <main className="overflow-hidden">
-      <section className="relative border-b border-white/5">
-        <div className="pointer-events-none absolute left-[8%] top-12 h-64 w-64 rounded-full bg-blue-500/10 blur-[100px]" />
-        <div className="pointer-events-none absolute right-[10%] top-12 h-72 w-72 rounded-full bg-glow/10 blur-[110px]" />
+    <main className="relative z-10 overflow-hidden pb-16">
+      {/* Hero Header */}
+      <section className="relative border-b border-slate-200/80 bg-white/60 backdrop-blur-md">
+        <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 lg:pb-20 lg:pt-12">
+          <Link
+            href="/products"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 transition hover:text-slate-900"
+          >
+            <ArrowLeft size={14} /> Back to product catalog
+          </Link>
 
-        <div className="relative mx-auto max-w-7xl px-6 pb-16 pt-10 lg:pb-20 lg:pt-14">
-          <Link href="/products" className="inline-flex items-center gap-2 text-sm text-white/45 transition hover:text-white"><ArrowLeft size={16}/> Back to products</Link>
-
-          <div className="mt-10 grid items-center gap-12 lg:grid-cols-[.9fr_1.1fr]">
+          <div className="mt-8 grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="badge">{product.category}</span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-glow/15 bg-glow/[.06] px-3 py-1 text-xs font-semibold text-glow"><CircleDot size={12}/>{statusLabel(product.status)}</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50/80 px-3 py-1 text-xs font-semibold text-indigo-700">
+                  <CircleDot size={12} />
+                  {statusLabel(product.status)}
+                </span>
               </div>
 
-              <h1 className="mt-6 text-5xl font-semibold tracking-[-.045em] md:text-6xl">{product.name}</h1>
-              <p className="mt-5 max-w-2xl text-lg leading-8 text-white/58">{product.summary}</p>
+              <h1 className="mt-6 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
+                {product.name}
+              </h1>
+              <p className="mt-5 text-base sm:text-lg leading-relaxed text-slate-600">
+                {product.summary}
+              </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
                 {appIsReady ? (
-                  <a href={resolvedAppUrl} target="_blank" rel="noreferrer" onClick={handleTryFree} className="btn-primary gap-2">Try Free <ArrowUpRight size={17}/></a>
+                  <a
+                    href={resolvedAppUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={handleTryFree}
+                    className="btn-primary"
+                  >
+                    <span>Launch Engine</span>
+                    <ArrowUpRight size={16} />
+                  </a>
                 ) : (
-                  <button type="button" onClick={handleTryFree} className="btn-primary gap-2 opacity-80">Early Access <Sparkles size={16}/></button>
+                  <Link
+                    href={`/submit-idea?product=${product.slug}`}
+                    onClick={handleTryFree}
+                    className="btn-primary"
+                  >
+                    <span>Request Early Access</span>
+                    <Sparkles size={16} className="text-cyan-200" />
+                  </Link>
                 )}
-                <Link href={`/feedback?product=${product.slug}`} className="btn-secondary gap-2">Give Feedback <MessageSquare size={16}/></Link>
+                <Link
+                  href={`/feedback?product=${product.slug}`}
+                  className="btn-secondary"
+                >
+                  <MessageSquare size={16} />
+                  <span>Give Field Feedback</span>
+                </Link>
               </div>
 
-              <div className="mt-9 grid max-w-xl grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/8 bg-white/[.025] px-2 py-4">
-                <div className="px-4"><ShieldCheck size={17} className="text-glow"/><p className="mt-2 text-xs text-white/35">Validation stage</p></div>
-                <div className="px-4"><Users size={17} className="text-glow"/><p className="mt-2 text-xs text-white/35">Built for professionals</p></div>
-                <div className="px-4"><Zap size={17} className="text-glow"/><p className="mt-2 text-xs text-white/35">Practical AI workflow</p></div>
-              </div>
-            </div>
-
-            <ProductPreview product={product}/>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-6 py-20">
-        <div className="grid gap-6 lg:grid-cols-[.95fr_1.05fr]">
-          <div className="rounded-3xl border border-white/7 bg-white/[.02] p-7 md:p-8">
-            <p className="text-xs font-semibold tracking-[.2em] text-glow">THE PROBLEM</p>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight">Why this product exists.</h2>
-            <p className="mt-5 text-base leading-8 text-white/55">{product.problem}</p>
-          </div>
-
-          <div className="rounded-3xl border border-glow/12 bg-gradient-to-br from-glow/[.05] to-white/[.015] p-7 md:p-8">
-            <p className="text-xs font-semibold tracking-[.2em] text-glow">THE APPROACH</p>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight">Turn fragmented work into actionable signals.</h2>
-            <p className="mt-5 text-base leading-8 text-white/55">{product.name} is designed to reduce manual checking, surface important patterns earlier, and help professionals move from raw project information to clearer decisions.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-y border-white/5 bg-white/[.012]">
-        <div className="mx-auto max-w-7xl px-6 py-20">
-          <div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr]">
-            <div>
-              <p className="text-xs font-semibold tracking-[.2em] text-glow">KEY CAPABILITIES</p>
-              <h2 className="mt-4 text-4xl font-semibold tracking-tight">Built around the work that matters.</h2>
-              <p className="mt-4 leading-7 text-white/48">Focused capabilities, not AI for the sake of AI. Each feature is intended to support a real professional workflow.</p>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              {product.features.map((feature, index) => (
-                <div key={feature} className="rounded-2xl border border-white/7 bg-white/[.025] p-5 transition hover:border-glow/20">
-                  <div className="flex items-center justify-between"><span className="text-sm font-semibold text-glow">0{index + 1}</span><CheckCircle2 size={17} className="text-white/20"/></div>
-                  <h3 className="mt-7 text-lg font-semibold">{feature}</h3>
-                  <p className="mt-2 text-sm leading-6 text-white/40">Designed to make review, analysis and decision-making faster and more consistent.</p>
+              <div className="mt-10 grid max-w-xl grid-cols-3 divide-x divide-slate-200 rounded-2xl border border-slate-200/80 bg-white/80 px-2 py-4 shadow-sm">
+                <div className="px-4">
+                  <ShieldCheck size={18} className="text-indigo-600" />
+                  <p className="mt-1.5 text-xs font-medium text-slate-600">Audited Heuristics</p>
                 </div>
+                <div className="px-4">
+                  <Users size={18} className="text-indigo-600" />
+                  <p className="mt-1.5 text-xs font-medium text-slate-600">Human Governance</p>
+                </div>
+                <div className="px-4">
+                  <Zap size={18} className="text-indigo-600" />
+                  <p className="mt-1.5 text-xs font-medium text-slate-600">Site-Calibrated</p>
+                </div>
+              </div>
+            </div>
+
+            <ProductPreview product={product} />
+          </div>
+        </div>
+      </section>
+
+      {/* Problem & Approach */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
+        <div className="grid gap-8 lg:grid-cols-2">
+          <div className="rounded-3xl border border-slate-200/80 bg-white/80 p-8 shadow-glass backdrop-blur-xl">
+            <span className="font-mono text-xs font-bold uppercase tracking-wider text-amber-600">
+              OPERATIONAL BOTTLENECK
+            </span>
+            <h2 className="mt-3 text-2xl font-bold text-slate-900">
+              Why this product exists.
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-slate-600">
+              {product.problem}
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50/50 via-white to-cyan-50/30 p-8 shadow-glass backdrop-blur-xl">
+            <span className="font-mono text-xs font-bold uppercase tracking-wider text-indigo-600">
+              PREDICTIVE RESOLUTION
+            </span>
+            <h2 className="mt-3 text-2xl font-bold text-slate-900">
+              Turn fragmented logs into actionable foresight.
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-slate-600">
+              {product.name} is designed to eliminate blind spots between disparate site logs, subcontractor claims, and project baseline targets before they compound into multi-million dollar claims.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Key Capabilities */}
+      <section className="border-y border-slate-200/80 bg-white/70 py-16 sm:py-24 backdrop-blur-xl">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="max-w-2xl">
+            <span className="badge">KEY CAPABILITIES</span>
+            <h2 className="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+              Engineered for industrial precision.
+            </h2>
+            <p className="mt-3 text-slate-600">
+              Focused capabilities calibrated against real project schedules, contracts, and quality specs.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {product.features.map((feature, index) => (
+              <div
+                key={feature}
+                className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm hover:shadow-md transition"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">
+                    0{index + 1}
+                  </span>
+                  <CheckCircle2 size={16} className="text-emerald-500" />
+                </div>
+                <h3 className="mt-4 text-base font-bold text-slate-900">
+                  {feature}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                  Streamlined to accelerate decision loops, minimize contract variance, and provide auditable trail evidence.
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Target Roles */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
+        <div className="rounded-3xl border border-slate-200/80 bg-white/80 p-8 sm:p-12 shadow-glass backdrop-blur-xl">
+          <div className="flex items-center gap-2">
+            <Users size={18} className="text-indigo-600" />
+            <span className="font-mono text-xs font-bold uppercase tracking-wider text-indigo-600">
+              TARGET STAKEHOLDERS
+            </span>
+          </div>
+          <h2 className="mt-3 text-2xl font-bold text-slate-900">
+            Who operates this engine.
+          </h2>
+          <div className="mt-6 flex flex-wrap gap-3">
+            {product.users.map((user) => (
+              <span
+                key={user}
+                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-800 shadow-sm"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
+                {user}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Related Products */}
+      {related.length > 0 && (
+        <section className="border-t border-slate-200/80 bg-white/50 py-16 sm:py-20 backdrop-blur-md">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <span className="badge">RELATED ENGINES</span>
+                <h2 className="mt-2 text-2xl font-bold text-slate-900">
+                  Explore complementary AI tools.
+                </h2>
+              </div>
+              <Link
+                href="/products"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+              >
+                <span>All engines</span>
+                <ArrowRight size={14} />
+              </Link>
+            </div>
+
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
+              {related.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/products/${item.slug}`}
+                  className="group rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm transition hover:shadow-md hover:border-indigo-300"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="badge">{item.category}</span>
+                    <ChevronRight
+                      size={16}
+                      className="text-slate-400 transition group-hover:translate-x-1 group-hover:text-indigo-600"
+                    />
+                  </div>
+                  <h3 className="mt-4 text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                    {item.name}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                    {item.summary}
+                  </p>
+                </Link>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-6 py-20">
-        <div className="grid gap-6 lg:grid-cols-2">
-          <div className="rounded-3xl border border-white/7 bg-white/[.02] p-7">
-            <Users className="text-glow"/>
-            <p className="mt-6 text-xs font-semibold tracking-[.2em] text-glow">WHO IT'S FOR</p>
-            <div className="mt-5 flex flex-wrap gap-3">{product.users.map((user) => <span key={user} className="rounded-full border border-white/10 bg-white/[.035] px-4 py-2 text-sm text-white/65">{user}</span>)}</div>
-          </div>
-
-          <div className="rounded-3xl border border-white/7 bg-white/[.02] p-7">
-            <Workflow className="text-glow"/>
-            <p className="mt-6 text-xs font-semibold tracking-[.2em] text-glow">VALIDATION MODEL</p>
-            <div className="mt-5 space-y-4">{[['Try the product','Use it in a real workflow.'],['Share feedback','Tell us what creates value and what is missing.'],['We measure usage','Adoption, engagement and retention guide the roadmap.']].map(([title,body],index)=><div key={title} className="flex gap-4"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-glow/15 bg-glow/[.06] text-xs font-semibold text-glow">{index + 1}</span><div><p className="font-medium">{title}</p><p className="mt-1 text-sm leading-6 text-white/40">{body}</p></div></div>)}</div>
-          </div>
-        </div>
-      </section>
-
-      {related.length > 0 && (
-        <section className="border-t border-white/5 bg-white/[.012]">
-          <div className="mx-auto max-w-7xl px-6 py-20">
-            <div className="flex items-end justify-between gap-4"><div><p className="text-xs font-semibold tracking-[.2em] text-glow">RELATED PRODUCTS</p><h2 className="mt-3 text-3xl font-semibold">Explore more from the lab.</h2></div><Link href="/products" className="hidden items-center gap-2 text-sm text-glow sm:inline-flex">All products <ArrowRight size={16}/></Link></div>
-            <div className="mt-8 grid gap-4 md:grid-cols-2">{related.map((item)=><Link key={item.slug} href={`/products/${item.slug}`} className="group rounded-2xl border border-white/7 bg-white/[.02] p-5 transition hover:border-glow/20"><div className="flex items-center justify-between"><span className="badge">{item.category}</span><ChevronRight size={17} className="text-white/25 transition group-hover:translate-x-1 group-hover:text-glow"/></div><h3 className="mt-5 text-xl font-semibold">{item.name}</h3><p className="mt-2 text-sm leading-6 text-white/45">{item.summary}</p></Link>)}</div>
           </div>
         </section>
       )}
 
-      <section className="mx-auto max-w-7xl px-6 py-20">
-        <div className="relative overflow-hidden rounded-[30px] border border-glow/15 bg-gradient-to-br from-[#0d1b2b] via-[#091522] to-[#0c2526] p-8 md:p-10">
-          <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-glow/10 blur-[80px]"/>
-          <div className="relative flex flex-col gap-7 md:flex-row md:items-center md:justify-between">
-            <div><p className="text-xs font-semibold tracking-[.2em] text-glow">EARLY ACCESS</p><h2 className="mt-3 text-3xl font-semibold">Help shape {product.name}.</h2><p className="mt-3 max-w-2xl leading-7 text-white/48">Try the product, use it against a real problem, and tell us where it should go next.</p></div>
-            <div className="flex shrink-0 flex-wrap gap-3">{appIsReady ? <a href={resolvedAppUrl} target="_blank" rel="noreferrer" onClick={handleTryFree} className="btn-primary gap-2">Try Free <ArrowUpRight size={16}/></a> : <Link href={`/feedback?product=${product.slug}`} className="btn-primary gap-2">Join Early Access <ArrowRight size={16}/></Link>}<Link href={`/feedback?product=${product.slug}`} className="btn-secondary">Give Feedback</Link></div>
+      {/* Early Access CTA */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+        <div className="relative overflow-hidden rounded-3xl border border-indigo-200 bg-gradient-to-br from-indigo-900 to-slate-900 p-8 sm:p-12 text-white shadow-xl">
+          <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div>
+              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-300">
+                ACTIVE LAB TESTING
+              </span>
+              <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold">
+                Deploy {product.name} on your next cycle.
+              </h2>
+              <p className="mt-2 max-w-xl text-sm text-slate-300 leading-relaxed">
+                Run historical audits, evaluate schedule variance, and benchmark accuracy with our engineering team.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/submit-idea"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-bold text-slate-900 shadow transition hover:bg-slate-100"
+              >
+                <span>Request Briefing</span>
+                <ArrowUpRight size={14} />
+              </Link>
+              <Link
+                href={`/feedback?product=${product.slug}`}
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-3 text-xs font-semibold text-white backdrop-blur transition hover:bg-white/20"
+              >
+                <span>Provide Feedback</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

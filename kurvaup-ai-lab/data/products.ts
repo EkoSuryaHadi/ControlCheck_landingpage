@@ -15,11 +15,16 @@ export const products: Product[] = [
     slug: 'manpower-mobility-management',
     name: 'Manpower Mobility Management',
     category: 'Workforce Operations',
-    status: 'Coming Soon',
-    summary: 'A planned solution for workforce readiness, mobilization, and coordination across project sites.',
-    problem: 'Workforce demand and mobilization information are spread across disconnected planning workflows.',
-    features: ['Planned: workforce readiness', 'Planned: mobilization visibility', 'Planned: assignment coordination'],
-    users: ['Workforce Planners', 'Operations Teams', 'Project Managers'],
+    status: 'Beta',
+    summary: 'AI-powered industrial workforce readiness, crew mobilization, craft allocation, and multi-site roster intelligence for EPC megaprojects.',
+    problem: 'Workforce demand, gate clearances, and mobilization data are fragmented across subcontractors and disconnected spreadsheets, causing critical path delays.',
+    features: [
+      'Manpower S-Curve & loading histograms',
+      'Mobilization gate clearance & HSE compliance',
+      'Dynamic multi-site crew rostering & rotations',
+      'AI craft shortage alerts & allocation optimization',
+    ],
+    users: ['Workforce Planners', 'Site Directors', 'Operations Teams', 'Project Managers'],
     appUrl: '#'
   },
   {

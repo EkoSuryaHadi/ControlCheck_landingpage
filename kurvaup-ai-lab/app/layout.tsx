@@ -1,19 +1,29 @@
 import './globals.css'
 import type { Metadata } from 'next'
+import { Plus_Jakarta_Sans } from 'next/font/google'
 import { Navbar } from '@/components/Navbar'
 import { AnalyticsTracker } from '@/components/AnalyticsTracker'
 import { GoogleAnalytics } from '@/components/GoogleAnalytics'
+import { ClientScene } from '@/components/three/ClientScene'
+import { SmoothScroll } from '@/components/SmoothScroll'
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  variable: '--font-sans',
+  display: 'swap',
+  weight: ['400', '500', '600', '700', '800'],
+})
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ai.kurvaup.com'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'KurvaUp AI Lab | AI Solutions for Project Control & Assurance',
+    default: 'KurvaUp AI Lab | Intelligent Project Controls for Critical Operations',
     template: '%s | KurvaUp AI Lab',
   },
   description:
-    'Practical AI-powered products for Project Control, Cost Management, Risk, Schedule Optimization, QA/QC, analytics, and project assurance.',
+    'Industrial-grade AI products for EPC project controls, delay prediction, S-curve variance forecasting, QA/QC intelligence, and workforce mobility.',
   keywords: [
     'KurvaUp AI Lab',
     'Project Control AI',
@@ -24,6 +34,7 @@ export const metadata: Metadata = {
     'Schedule Optimization',
     'Project Assurance',
     'Artificial Intelligence',
+    'Three.js UI',
   ],
   authors: [{ name: 'KurvaUp AI Lab' }],
   creator: 'KurvaUp AI Lab',
@@ -37,9 +48,9 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: siteUrl,
     siteName: 'KurvaUp AI Lab',
-    title: 'KurvaUp AI Lab | AI Solutions for Project Control & Assurance',
+    title: 'KurvaUp AI Lab | Intelligent Project Controls',
     description:
-      'Explore practical AI products for Project Control, Cost Management, Risk, Schedule Optimization, QA/QC, and project assurance.',
+      'Industrial-grade AI products for EPC project controls, delay prediction, S-curve variance forecasting, QA/QC intelligence, and workforce mobility.',
     images: [
       {
         url: '/opengraph-image',
@@ -61,8 +72,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: '/icon.svg',
-    shortcut: '/icon.svg',
+    icon: '/kurvaup-logo.png',
+    shortcut: '/kurvaup-logo.png',
+    apple: '/kurvaup-logo.png',
   },
   manifest: '/manifest.webmanifest',
 }
@@ -87,8 +99,8 @@ const websiteSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body>
+    <html lang="en" className={jakarta.variable}>
+      <body className="bg-[#FAFBFD] text-slate-800 antialiased selection:bg-indigo-500/20 selection:text-indigo-900">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
@@ -99,8 +111,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <GoogleAnalytics />
         <AnalyticsTracker />
-        <Navbar />
-        {children}
+        
+        {/* Dynamic 3D Scene persistent in the background */}
+        <ClientScene />
+
+        {/* Buttery Smooth Scroll */}
+        <SmoothScroll>
+          <div className="content-layer min-h-screen flex flex-col">
+            <Navbar />
+            <div className="flex-1">
+              {children}
+            </div>
+          </div>
+        </SmoothScroll>
       </body>
     </html>
   )

@@ -5,9 +5,15 @@ export type ProductMedia = {
 }
 
 export const productMedia: Record<string, ProductMedia> = {
+  'manpower-mobility-management': {
+    screenshot: '/products/manpower-mobility-management/dashboard.png',
+    demoUrl: '',
+    badge: 'Beta',
+  },
+
   'controlcheck-ai': {
     screenshot: '/products/controlcheck-ai/dashboard.png',
-    demoUrl: 'https://rabbit-testimonials-earliest-kits.trycloudflare.com',
+    demoUrl: '',
     badge: 'Beta',
   },
 

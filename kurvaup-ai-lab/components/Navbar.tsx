@@ -1,21 +1,179 @@
+'use client'
+
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { ArrowUpRight, Menu, X, Sparkles } from 'lucide-react'
 
 export function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20)
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#101715] text-[#edf0e8]">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <Link href="/" className="text-lg font-bold tracking-tight">KurvaUp <span className="text-[#c0dc9c]">↗</span></Link>
-        <nav className="hidden gap-7 text-sm text-white/70 md:flex">
-          <Link href="/#products">Solutions</Link><Link href="/#approach">Approach</Link><Link href="/#case-studies">Selected work</Link><Link href="/about">About</Link>
+    <header className="sticky top-0 z-50 w-full transition-all duration-300 px-4 sm:px-6 pt-3 pb-2">
+      <div
+        className={`mx-auto max-w-7xl flex items-center justify-between rounded-full border transition-all duration-300 ${
+          isScrolled
+            ? 'bg-white/80 border-slate-200/90 shadow-[0_8px_30px_rgb(0,0,0,0.06)] backdrop-blur-xl py-2.5 px-6'
+            : 'bg-white/60 border-slate-200/60 shadow-sm backdrop-blur-md py-3.5 px-6'
+        }`}
+      >
+        {/* Brand */}
+        <Link href="/" className="group flex items-center gap-3">
+          <img
+            src="/kurvaup-logo.png"
+            alt="KurvaUp AI Logo"
+            className="h-9 w-9 rounded-xl object-contain shadow-sm transition-transform duration-300 group-hover:scale-105"
+          />
+          <div className="flex flex-col">
+            <span className="text-base font-bold tracking-tight text-slate-900 transition-colors group-hover:text-indigo-600">
+              KurvaUp <span className="text-xs font-semibold px-1.5 py-0.5 rounded-md bg-indigo-50 text-indigo-600 border border-indigo-100">AI</span>
+            </span>
+            <span className="text-[9px] font-mono tracking-wider text-slate-400 uppercase -mt-0.5">
+              Project Controls Lab
+            </span>
+          </div>
+        </Link>
+
+        {/* Center Nav Links */}
+        <nav className="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-600">
+          <Link
+            href="/#cockpit"
+            className="rounded-full px-4 py-1.5 transition-colors hover:text-slate-900 hover:bg-slate-100/80"
+          >
+            Platform Cockpit
+          </Link>
+          <Link
+            href="/#products"
+            className="rounded-full px-4 py-1.5 transition-colors hover:text-slate-900 hover:bg-slate-100/80"
+          >
+            Engines
+          </Link>
+          <Link
+            href="/products"
+            className="rounded-full px-4 py-1.5 transition-colors hover:text-slate-900 hover:bg-slate-100/80"
+          >
+            Catalog
+          </Link>
+          <Link
+            href="/#approach"
+            className="rounded-full px-4 py-1.5 transition-colors hover:text-slate-900 hover:bg-slate-100/80"
+          >
+            Approach
+          </Link>
+          <Link
+            href="/#case-studies"
+            className="rounded-full px-4 py-1.5 transition-colors hover:text-slate-900 hover:bg-slate-100/80"
+          >
+            Case Studies
+          </Link>
+          <Link
+            href="/about"
+            className="rounded-full px-4 py-1.5 transition-colors hover:text-slate-900 hover:bg-slate-100/80"
+          >
+            About
+          </Link>
         </nav>
-        <Link href="/submit-idea" className="hidden border border-[#c0dc9c]/40 px-4 py-2 text-sm text-[#c0dc9c] md:block">Let’s talk ↗</Link>
-        <details className="relative md:hidden">
-          <summary className="cursor-pointer px-3 py-3 text-sm">Menu</summary>
-          <nav aria-label="Mobile" className="absolute right-0 top-full flex w-60 flex-col border border-white/20 bg-[#101715] p-3 text-sm [&>a]:p-3">
-            <Link href="/#products">Solutions</Link><Link href="/#approach">Approach</Link><Link href="/#case-studies">Selected work</Link><Link href="/about">About</Link><Link href="/submit-idea">Discuss your challenge ↗</Link>
-          </nav>
-        </details>
+
+        {/* Right CTA */}
+        <div className="hidden md:flex items-center gap-3">
+          <Link
+            href="/login"
+            className="text-xs font-medium text-slate-600 hover:text-slate-900 px-3 py-1.5 transition"
+          >
+            Client Portal
+          </Link>
+          <Link
+            href="/submit-idea"
+            className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full bg-gradient-to-r from-indigo-600 to-cyan-600 px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-indigo-500/20 transition-all hover:shadow-md hover:shadow-indigo-500/30 hover:scale-[1.02] active:scale-[0.98]"
+          >
+            <Sparkles size={13} className="text-cyan-200" />
+            <span>Request Briefing</span>
+            <ArrowUpRight size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
+        </div>
+
+        {/* Mobile Hamburger Button */}
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="lg:hidden flex items-center justify-center h-9 w-9 rounded-full border border-slate-200 bg-white/80 text-slate-700 hover:bg-slate-100"
+          aria-label="Toggle menu"
+        >
+          {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+        </button>
       </div>
+
+      {/* Mobile Menu Dropdown */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden mt-2 mx-auto max-w-7xl rounded-2xl border border-slate-200/90 bg-white/95 backdrop-blur-2xl p-4 shadow-xl flex flex-col gap-2 text-sm font-medium text-slate-700 animate-in fade-in slide-in-from-top-2">
+          <Link
+            href="/#cockpit"
+            onClick={() => setMobileMenuOpen(false)}
+            className="rounded-lg p-2.5 hover:bg-slate-100"
+          >
+            Platform Cockpit
+          </Link>
+          <Link
+            href="/#products"
+            onClick={() => setMobileMenuOpen(false)}
+            className="rounded-lg p-2.5 hover:bg-slate-100"
+          >
+            Engines
+          </Link>
+          <Link
+            href="/products"
+            onClick={() => setMobileMenuOpen(false)}
+            className="rounded-lg p-2.5 hover:bg-slate-100"
+          >
+            Product Catalog
+          </Link>
+          <Link
+            href="/#approach"
+            onClick={() => setMobileMenuOpen(false)}
+            className="rounded-lg p-2.5 hover:bg-slate-100"
+          >
+            Engineering Approach
+          </Link>
+          <Link
+            href="/#case-studies"
+            onClick={() => setMobileMenuOpen(false)}
+            className="rounded-lg p-2.5 hover:bg-slate-100"
+          >
+            Case Studies
+          </Link>
+          <Link
+            href="/about"
+            onClick={() => setMobileMenuOpen(false)}
+            className="rounded-lg p-2.5 hover:bg-slate-100"
+          >
+            About Studio
+          </Link>
+          <hr className="my-1 border-slate-100" />
+          <div className="flex items-center justify-between pt-1">
+            <Link
+              href="/login"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-xs text-slate-500 hover:text-slate-900"
+            >
+              Client Portal
+            </Link>
+            <Link
+              href="/submit-idea"
+              onClick={() => setMobileMenuOpen(false)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm"
+            >
+              Request Briefing ↗
+            </Link>
+          </div>
+        </div>
+      )}
     </header>
   )
 }
