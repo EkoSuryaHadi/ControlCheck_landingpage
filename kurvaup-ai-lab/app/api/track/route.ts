@@ -25,17 +25,18 @@ export async function POST(req: NextRequest) {
 
   const { error } = await supabase.from('analytics_events').insert({
     event_name: body.event,
-    product_slug: typeof body.properties?.product === 'string' ? body.properties.product : null,
-    session_id: typeof body.sessionId === 'string' ? body.sessionId : null,
-    visitor_id: typeof body.visitorId === 'string' ? body.visitorId : null,
-    path: typeof body.properties?.path === 'string' ? body.properties.path : null,
-    properties: body.properties || {},
-    referrer: req.headers.get('referer'),
-    user_agent: req.headers.get('user-agent'),
+    product_slug: typeof body.properties?.product === 'string' ? body.properties.product.slice(0, 100) : null,
+    session_id: typeof body.sessionId === 'string' ? body.sessionId.slice(0, 128) : null,
+    visitor_id: typeof body.visitorId === 'string' ? body.visitorId.slice(0, 128) : null,
+    path: typeof body.properties?.path === 'string' ? body.properties.path.slice(0, 256) : null,
+    properties: typeof body.properties === 'object' && body.properties !== null ? body.properties : {},
+    referrer: req.headers.get('referer')?.slice(0, 512) || null,
+    user_agent: req.headers.get('user-agent')?.slice(0, 512) || null,
   })
 
   if (error) {
-    return NextResponse.json({ ok: false, error: error.message }, { status: 500 })
+    console.error('[API /api/track] Supabase insert failed:', error.message)
+    return NextResponse.json({ ok: false, error: 'Failed to record analytics event' }, { status: 500 })
   }
 
   return NextResponse.json({ ok: true })

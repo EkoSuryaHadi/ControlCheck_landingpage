@@ -22,7 +22,9 @@ export default function LoginPage() {
     setLoading(false)
     if (error) return setMessage(error.message)
     const requestedNext = new URLSearchParams(window.location.search).get('next') || '/admin/dashboard'
-    const next = requestedNext === '/admin' ? '/admin/dashboard' : requestedNext
+    const isSafeRelativePath = requestedNext.startsWith('/') && !requestedNext.startsWith('//')
+    const safeNext = isSafeRelativePath ? requestedNext : '/admin/dashboard'
+    const next = safeNext === '/admin' ? '/admin/dashboard' : safeNext
     router.push(next)
     router.refresh()
   }

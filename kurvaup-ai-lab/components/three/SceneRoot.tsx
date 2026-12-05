@@ -8,14 +8,14 @@ import { ScrollRig } from './ScrollRig'
 import { useCapability } from './useCapability'
 
 export function SceneRoot() {
-  const { isWebGLSupported, prefersReducedMotion, isLowEnd, ready } = useCapability()
+  const { isWebGLSupported, prefersReducedMotion, isLowEnd, isMobile, ready } = useCapability()
 
   if (!ready) {
     return <StaticLightBackground />
   }
 
-  // Fallback to pure light gradient if WebGL is unsupported or reduced motion requested
-  if (!isWebGLSupported || prefersReducedMotion) {
+  // Fallback to pure light gradient if WebGL is unsupported, reduced motion requested, or on mobile
+  if (!isWebGLSupported || prefersReducedMotion || isMobile) {
     return <StaticLightBackground />
   }
 

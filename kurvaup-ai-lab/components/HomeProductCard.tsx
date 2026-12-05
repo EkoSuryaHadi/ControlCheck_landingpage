@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, Sparkles } from 'lucide-react'
 import type { Product } from '@/data/products'
@@ -32,10 +33,12 @@ export function HomeProductCard({ product, featured = false }: { product: Produc
           <div className="mt-5 aspect-[16/10] overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-slate-100 to-indigo-50/30 p-2">
             {media.screenshot ? (
               <div className="relative h-full overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-sm">
-                <img
+                <Image
                   src={media.screenshot}
                   alt={`${product.name} product screenshot`}
-                  className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover object-top transition duration-500 group-hover:scale-[1.03]"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/10 via-transparent to-transparent" />
               </div>

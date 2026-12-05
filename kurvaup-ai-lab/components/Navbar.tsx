@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, Menu, X, Sparkles } from 'lucide-react'
 
@@ -12,8 +13,15 @@ export function Navbar() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20)
     }
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false)
+    }
     window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('keydown', handleKeyDown)
+    }
   }, [])
 
   return (
@@ -27,9 +35,12 @@ export function Navbar() {
       >
         {/* Brand */}
         <Link href="/" className="group flex items-center gap-3">
-          <img
+          <Image
             src="/kurvaup-logo.png"
             alt="KurvaUp AI Logo"
+            width={36}
+            height={36}
+            priority
             className="h-9 w-9 rounded-xl object-contain shadow-sm transition-transform duration-300 group-hover:scale-105"
           />
           <div className="flex flex-col">
@@ -102,9 +113,12 @@ export function Navbar() {
 
         {/* Mobile Hamburger Button */}
         <button
+          type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className="lg:hidden flex items-center justify-center h-9 w-9 rounded-full border border-slate-200 bg-white/80 text-slate-700 hover:bg-slate-100"
-          aria-label="Toggle menu"
+          aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-nav-menu"
         >
           {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
         </button>
@@ -112,7 +126,10 @@ export function Navbar() {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="lg:hidden mt-2 mx-auto max-w-7xl rounded-2xl border border-slate-200/90 bg-white/95 backdrop-blur-2xl p-4 shadow-xl flex flex-col gap-2 text-sm font-medium text-slate-700 animate-in fade-in slide-in-from-top-2">
+        <div
+          id="mobile-nav-menu"
+          className="lg:hidden mt-2 mx-auto max-w-7xl rounded-2xl border border-slate-200/90 bg-white/95 backdrop-blur-2xl p-4 shadow-xl flex flex-col gap-2 text-sm font-medium text-slate-700"
+        >
           <Link
             href="/#cockpit"
             onClick={() => setMobileMenuOpen(false)}

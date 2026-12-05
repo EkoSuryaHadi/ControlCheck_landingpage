@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { products } from '@/data/products'
@@ -8,12 +9,6 @@ import {
   ArrowUpRight,
   CheckCircle2,
   ChevronDown,
-  Layers,
-  ShieldCheck,
-  Sparkles,
-  TrendingUp,
-  Workflow,
-  Zap,
 } from 'lucide-react'
 
 export const metadata: Metadata = {
@@ -30,6 +25,7 @@ const featuredSlugs = [
   'valoris',
   'qaqc-intelligence',
   'manpower-mobility-management',
+  'risk-analyst-pro',
 ]
 
 const challenges = [
@@ -487,9 +483,11 @@ export default function Home() {
       <footer className="mx-auto max-w-7xl px-4 pt-12 pb-8 sm:px-6 border-t border-slate-200/80">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
-            <img
+            <Image
               src="/kurvaup-logo.png"
               alt="KurvaUp AI Logo"
+              width={32}
+              height={32}
               className="h-8 w-8 rounded-lg object-contain shadow-sm"
             />
             <span className="text-sm font-bold text-slate-900">KurvaUp AI Lab</span>

@@ -3,7 +3,7 @@
 import { FormEvent, Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, CheckCircle2, Lightbulb, Send, Sparkles } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, Lightbulb, Send } from 'lucide-react'
 import { products } from '@/data/products'
 import { trackEvent } from '@/lib/analytics'
 
@@ -83,11 +83,13 @@ function SubmitIdeaForm() {
 
           <div className="grid gap-6 md:grid-cols-2">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2 font-mono">
+              <label htmlFor="brief-name" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2 font-mono">
                 Your Name (Optional)
               </label>
               <input
+                id="brief-name"
                 className="input"
+                maxLength={120}
                 placeholder="e.g. Elena Rostova"
                 value={state.name}
                 onChange={(e) => setState({ ...state, name: e.target.value })}
@@ -95,12 +97,15 @@ function SubmitIdeaForm() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2 font-mono">
-                Work Email (Optional)
+              <label htmlFor="brief-email" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2 font-mono">
+                Work Email <span className="text-rose-500">*</span>
               </label>
               <input
+                id="brief-email"
                 className="input"
                 type="email"
+                required
+                maxLength={160}
                 placeholder="elena@bechtel-epc.com"
                 value={state.email}
                 onChange={(e) => setState({ ...state, email: e.target.value })}
@@ -109,11 +114,13 @@ function SubmitIdeaForm() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2 font-mono">
+            <label htmlFor="brief-role" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2 font-mono">
               Role, Organization, or Sector
             </label>
             <input
+              id="brief-role"
               className="input"
+              maxLength={160}
               placeholder="e.g. Lead Project Controls Engineer / Oil & Gas Mega-Project"
               value={state.role}
               onChange={(e) => setState({ ...state, role: e.target.value })}
@@ -121,13 +128,15 @@ function SubmitIdeaForm() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2 font-mono">
-              Operational Problem or Tool Request
+            <label htmlFor="brief-problem" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2 font-mono">
+              Operational Problem or Tool Request <span className="text-rose-500">*</span>
             </label>
             <textarea
+              id="brief-problem"
               className="textarea"
               required
               minLength={10}
+              maxLength={3000}
               placeholder="Describe the operational friction: e.g. manual P6 schedule checking takes 4 days every cycle, subcontractor variance logs are unverified, or QA non-conformance records are delayed..."
               value={state.problem}
               onChange={(e) => setState({ ...state, problem: e.target.value })}

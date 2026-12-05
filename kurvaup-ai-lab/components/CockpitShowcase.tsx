@@ -3,8 +3,15 @@
 import React, { useState } from 'react'
 import Link from 'next/link'
 
+const TAB_PRODUCTS: Record<'scurve' | 'qaqc' | 'workforce', { href: string; label: string }> = {
+  scurve: { href: '/products/epc-delay-predictor', label: 'Explore EPC Delay Predictor architecture' },
+  qaqc: { href: '/products/qaqc-intelligence', label: 'Explore QualiCore AI architecture' },
+  workforce: { href: '/products/manpower-mobility-management', label: 'Explore Workforce Mobility architecture' },
+}
+
 export function CockpitShowcase() {
   const [activeTab, setActiveTab] = useState<'scurve' | 'qaqc' | 'workforce'>('scurve')
+  const activeProductLink = TAB_PRODUCTS[activeTab]
 
   return (
     <div className="relative mx-auto w-full max-w-5xl rounded-3xl border border-slate-200/90 bg-white/80 p-2.5 shadow-[0_20px_60px_-15px_rgba(15,23,42,0.08)] backdrop-blur-2xl sm:p-5">
@@ -42,8 +49,17 @@ export function CockpitShowcase() {
         </div>
 
         {/* Cockpit Tab Switcher */}
-        <div className="flex border-b border-slate-200/80 bg-slate-50/50 p-1.5 sm:p-2 overflow-x-auto gap-1">
+        <div
+          role="tablist"
+          aria-label="Platform Cockpit Modules"
+          className="flex border-b border-slate-200/80 bg-slate-50/50 p-1.5 sm:p-2 overflow-x-auto gap-1"
+        >
           <button
+            type="button"
+            role="tab"
+            id="tab-scurve"
+            aria-selected={activeTab === 'scurve'}
+            aria-controls="panel-scurve"
             onClick={() => setActiveTab('scurve')}
             className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition-all ${
               activeTab === 'scurve'
@@ -56,6 +72,11 @@ export function CockpitShowcase() {
           </button>
 
           <button
+            type="button"
+            role="tab"
+            id="tab-qaqc"
+            aria-selected={activeTab === 'qaqc'}
+            aria-controls="panel-qaqc"
             onClick={() => setActiveTab('qaqc')}
             className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition-all ${
               activeTab === 'qaqc'
@@ -68,6 +89,11 @@ export function CockpitShowcase() {
           </button>
 
           <button
+            type="button"
+            role="tab"
+            id="tab-workforce"
+            aria-selected={activeTab === 'workforce'}
+            aria-controls="panel-workforce"
             onClick={() => setActiveTab('workforce')}
             className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition-all ${
               activeTab === 'workforce'
@@ -82,7 +108,7 @@ export function CockpitShowcase() {
 
         {/* Tab 1: S-Curve & Delay Predictor */}
         {activeTab === 'scurve' && (
-          <div className="p-4 sm:p-6 space-y-6 bg-white">
+          <div role="tabpanel" id="panel-scurve" aria-labelledby="tab-scurve" className="p-4 sm:p-6 space-y-6 bg-white">
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
               {/* Main S-Curve SVG Chart (2 columns) */}
               <div className="lg:col-span-2 rounded-2xl border border-slate-200/80 bg-slate-50/50 p-4 sm:p-5">
@@ -224,7 +250,7 @@ export function CockpitShowcase() {
 
         {/* Tab 2: QA/QC Intelligence */}
         {activeTab === 'qaqc' && (
-          <div className="p-4 sm:p-6 space-y-4 bg-white">
+          <div role="tabpanel" id="panel-qaqc" aria-labelledby="tab-qaqc" className="p-4 sm:p-6 space-y-4 bg-white">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div className="rounded-2xl border border-slate-200/80 bg-slate-50/60 p-4">
                 <div className="text-[10px] font-mono text-slate-500 uppercase font-semibold">Total Inspections</div>
@@ -278,7 +304,7 @@ export function CockpitShowcase() {
 
         {/* Tab 3: Workforce & Site Mobility */}
         {activeTab === 'workforce' && (
-          <div className="p-4 sm:p-6 space-y-4 bg-white">
+          <div role="tabpanel" id="panel-workforce" aria-labelledby="tab-workforce" className="p-4 sm:p-6 space-y-4 bg-white">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
               <div className="rounded-2xl border border-slate-200/80 bg-slate-50/60 p-4">
                 <span className="text-[10px] font-mono text-slate-500 uppercase font-semibold">On-Site Headcount</span>
@@ -333,11 +359,11 @@ export function CockpitShowcase() {
             <span className="font-medium">Interactive Operational Telemetry</span>
           </div>
           <Link
-            href="/products/epc-delay-predictor"
+            href={activeProductLink.href}
             className="font-semibold text-indigo-600 transition hover:text-indigo-700 hover:underline inline-flex items-center gap-1"
           >
-            <span>Explore live product architecture</span>
-            <span>↗</span>
+            <span>{activeProductLink.label}</span>
+            <span aria-hidden="true">↗</span>
           </Link>
         </div>
 

@@ -2,9 +2,11 @@
 
 import Script from 'next/script'
 
-const GA_MEASUREMENT_ID = 'G-R8R4XZ8GVT'
+const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID || (process.env.NODE_ENV === 'production' ? 'G-R8R4XZ8GVT' : '')
 
 export function GoogleAnalytics() {
+  if (!GA_MEASUREMENT_ID) return null
+
   return (
     <>
       <Script

@@ -3,37 +3,51 @@ import { createAdminClient } from '@/lib/supabase/admin'
 
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => null)
-  if (!body?.message || String(body.message).trim().length < 5) {
+  const message = typeof body?.message === 'string' ? body.message.trim() : ''
+  const productSlug = typeof body?.product === 'string' ? body.product.trim().slice(0, 100) : null
+  const name = typeof body?.name === 'string' ? body.name.trim().slice(0, 120) : null
+  const email = typeof body?.email === 'string' ? body.email.trim().slice(0, 160) : null
+  const parsedRating = body?.rating !== undefined && body?.rating !== null && body?.rating !== '' ? Number(body.rating) : null
+  const rating = parsedRating !== null && Number.isInteger(parsedRating) && parsedRating >= 1 && parsedRating <= 5 ? parsedRating : null
+
+  if (message.length < 5 || message.length > 3000) {
     return NextResponse.json(
-      { ok: false, error: 'Feedback message is too short (at least 5 characters)' },
+      { ok: false, error: 'Feedback message must be between 5 and 3000 characters.' },
+      { status: 400 }
+    )
+  }
+
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return NextResponse.json(
+      { ok: false, error: 'Please provide a valid email address.' },
       { status: 400 }
     )
   }
 
   const supabase = createAdminClient()
   if (!supabase) {
-    // In local dev without Supabase credentials, log and gracefully succeed
     console.log('[Local Dev] Feedback received:', {
-      product_slug: body.product || null,
-      name: body.name || null,
-      email: body.email || null,
-      rating: Number(body.rating) || null,
-      message: String(body.message).trim(),
+      product_slug: productSlug || null,
+      name: name || null,
+      email: email || null,
+      rating,
+      message,
       created_at: new Date().toISOString(),
     })
     return NextResponse.json({ ok: true, devNotice: 'Logged to server console (Supabase offline in local dev)' })
   }
 
   const { error } = await supabase.from('feedback').insert({
-    product_slug: body.product || null,
-    name: body.name || null,
-    email: body.email || null,
-    rating: Number(body.rating) || null,
-    message: String(body.message).trim(),
+    product_slug: productSlug || null,
+    name: name || null,
+    email: email || null,
+    rating,
+    message,
   })
 
   if (error) {
-    return NextResponse.json({ ok: false, error: error.message }, { status: 500 })
+    console.error('[API /api/feedback] Supabase insert failed:', error.message)
+    return NextResponse.json({ ok: false, error: 'Unable to save feedback. Please try again later.' }, { status: 500 })
   }
 
   return NextResponse.json({ ok: true })

@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     'Schedule Optimization',
     'Project Assurance',
     'Artificial Intelligence',
-    'Three.js UI',
+    'Earned Value Management',
   ],
   authors: [{ name: 'KurvaUp AI Lab' }],
   creator: 'KurvaUp AI Lab',
@@ -101,6 +101,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={jakarta.variable}>
       <body className="bg-[#FAFBFD] text-slate-800 antialiased selection:bg-indigo-500/20 selection:text-indigo-900">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
