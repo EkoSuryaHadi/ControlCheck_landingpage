@@ -1,9 +1,8 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { products } from '@/data/products'
 import { CockpitShowcase } from '@/components/CockpitShowcase'
-import { HomeProductCard } from '@/components/HomeProductCard'
+import { ProductCard } from '@/components/ProductCard'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -19,11 +18,12 @@ export const metadata: Metadata = {
   twitter: { title: 'KurvaUp AI Lab | Intelligent Project Controls' },
 }
 
+// Live Demo products positioned first, followed by Private Beta & In Development engines
 const featuredSlugs = [
-  'controlcheck-ai',
-  'epc-delay-predictor',
   'valoris',
+  'epc-delay-predictor',
   'qaqc-intelligence',
+  'controlcheck-ai',
   'manpower-mobility-management',
   'risk-analyst-pro',
 ]
@@ -85,20 +85,17 @@ const steps = [
 export default function Home() {
   return (
     <main id="main-content" className="relative z-10 w-full overflow-hidden pb-16">
-      
       {/* ======================================================== */}
       {/* HERO SECTION                                            */}
       {/* ======================================================== */}
       <section className="mx-auto max-w-7xl px-4 pt-12 pb-16 sm:px-6 lg:pt-20 lg:pb-24 text-center">
-        {/* Kicker badge */}
-        <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-white/80 px-4 py-1.5 shadow-sm backdrop-blur-md">
-          <span className="flex h-2 w-2 rounded-full bg-indigo-600 animate-pulse" />
+        <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-white px-4 py-1.5 shadow-sm">
+          <span className="h-2 w-2 rounded-full bg-indigo-600" />
           <span className="font-mono text-xs font-semibold tracking-wider text-slate-800 uppercase">
             KURVAUP // OPERATIONAL INTELLIGENCE SUITE
           </span>
         </div>
 
-        {/* Hero Title */}
         <h1 className="mt-8 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-6xl lg:text-7xl leading-[1.12]">
           Intelligent Project Controls for{' '}
           <span className="bg-gradient-to-r from-indigo-600 via-sky-600 to-teal-500 bg-clip-text text-transparent">
@@ -106,12 +103,10 @@ export default function Home() {
           </span>
         </h1>
 
-        {/* Hero Lede */}
         <p className="mx-auto mt-6 max-w-3xl text-lg sm:text-xl leading-relaxed text-slate-600">
           Forecast schedule slippage trajectories, unify quality assurance signals, and synchronize multi-site workforce mobilization. Purpose-built for capital projects and EPC teams delivering the real world.
         </p>
 
-        {/* Action CTAs */}
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/submit-idea"
@@ -123,16 +118,13 @@ export default function Home() {
 
           <a
             href="#cockpit"
-            className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-7 py-3.5 text-sm font-semibold text-slate-700 shadow-sm backdrop-blur-md transition-all duration-300 hover:border-indigo-300 hover:bg-white hover:text-indigo-600 hover:shadow-md"
+            className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-7 py-3.5 text-sm font-semibold text-slate-700 shadow-sm transition-all duration-300 hover:border-indigo-300 hover:text-indigo-600 hover:shadow-md"
           >
             <span>Explore Platform Cockpit</span>
-            <ChevronDown size={16} className="text-slate-400" />
+            <ChevronDown size={16} className="text-slate-500" />
           </a>
         </div>
 
-        {/* ======================================================== */}
-        {/* CENTERPIECE COCKPIT SHOWCASE                            */}
-        {/* ======================================================== */}
         <div id="cockpit" className="mt-16 sm:mt-20 scroll-mt-24">
           <CockpitShowcase />
         </div>
@@ -141,9 +133,9 @@ export default function Home() {
       {/* ======================================================== */}
       {/* DOMAIN AUTHORITY / TRUST STRIP                          */}
       {/* ======================================================== */}
-      <section className="border-y border-slate-200/80 bg-white/60 backdrop-blur-md py-6">
+      <section className="border-y border-slate-200/80 bg-white/80 py-6">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="text-center text-xs font-mono font-semibold uppercase tracking-widest text-slate-400 mb-4">
+          <p className="text-center text-xs font-mono font-semibold uppercase tracking-widest text-slate-500 mb-4">
             Engineered For High-Stakes Industrial Domains
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6">
@@ -156,7 +148,7 @@ export default function Home() {
             ].map((domain) => (
               <span
                 key={domain}
-                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-4 py-1.5 text-xs font-semibold text-slate-700 shadow-sm"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold text-slate-700 shadow-sm"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
                 {domain}
@@ -170,14 +162,12 @@ export default function Home() {
       {/* 01 / OPERATIONAL FRICTION (WHAT WE SOLVE)               */}
       {/* ======================================================== */}
       <section id="categories" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-slate-200/80">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-slate-200/80">
           <div>
             <span className="badge">01 / OPERATIONAL FRICTION</span>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
               Real vulnerabilities.{' '}
-              <span className="bg-gradient-to-r from-indigo-600 to-cyan-600 bg-clip-text text-transparent">
-                Predictive intelligence.
-              </span>
+              <span className="text-indigo-600">Predictive intelligence.</span>
             </h2>
           </div>
           <p className="max-w-md text-sm text-slate-600 leading-relaxed">
@@ -185,18 +175,18 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {challenges.map((c) => (
             <article
               key={c.title}
-              className="group relative rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-glass backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-glass-hover flex flex-col justify-between"
+              className="group rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-md flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-100">
                     {c.num}
                   </span>
-                  <span className="text-[11px] font-mono text-slate-400">{c.tag}</span>
+                  <span className="text-[11px] font-mono font-medium text-slate-500">{c.tag}</span>
                 </div>
                 <h3 className="mt-5 text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
                   {c.title}
@@ -207,7 +197,7 @@ export default function Home() {
               </div>
               <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-indigo-600">
                 <span>Audited Protection</span>
-                <CheckCircle2 size={15} className="text-emerald-500" />
+                <CheckCircle2 size={15} className="text-emerald-600" />
               </div>
             </article>
           ))}
@@ -218,14 +208,12 @@ export default function Home() {
       {/* 02 / SPECIALIZED ENGINES (PRODUCTS)                     */}
       {/* ======================================================== */}
       <section id="products" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-slate-200/80">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-slate-200/80">
           <div>
             <span className="badge-cyan">02 / SPECIALIZED ENGINES</span>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
               Purpose-built for{' '}
-              <span className="bg-gradient-to-r from-indigo-600 to-teal-500 bg-clip-text text-transparent">
-                industrial accountability.
-              </span>
+              <span className="text-indigo-600">industrial accountability.</span>
             </h2>
           </div>
           <Link
@@ -237,28 +225,26 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {featuredSlugs.map((slug) => {
             const p = products.find((prod) => prod.slug === slug)
             if (!p) return null
-            return <HomeProductCard key={slug} product={p} featured={p.status === 'Featured'} />
+            return <ProductCard key={slug} product={p} featured={p.availability === 'Live Demo'} />
           })}
         </div>
       </section>
 
       {/* ======================================================== */}
-      {/* 03 / GOVERNANCE & DEPLOYMENT (HOW WE WORK)              */}
+      {/* 03 / GOVERNANCE & DEPLOYMENT (STEPPER RHYTHM)           */}
       {/* ======================================================== */}
-      <section id="approach" className="relative border-y border-slate-200/80 bg-white/70 py-20 sm:py-28 backdrop-blur-xl">
+      <section id="approach" className="relative border-y border-slate-200/80 bg-white/90 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-slate-200/80">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-slate-200/80">
             <div>
               <span className="badge-emerald">03 / GOVERNANCE & DEPLOYMENT</span>
               <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
                 From baseline mapping{' '}
-                <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
-                  to auditable execution.
-                </span>
+                <span className="text-emerald-700">to auditable execution.</span>
               </h2>
             </div>
             <p className="max-w-md text-sm text-slate-600 leading-relaxed">
@@ -266,29 +252,33 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((st) => (
-              <div
-                key={st.step}
-                className="relative rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm hover:shadow-md transition"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-sm font-extrabold text-indigo-600">
+          <ol className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((st, idx) => (
+              <li key={st.step} className="relative flex flex-col">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-indigo-200 bg-indigo-50 font-mono text-xs font-extrabold text-indigo-700">
                     {st.step}
                   </span>
-                  <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold text-slate-600">
+                  <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-0.5 text-[11px] font-semibold text-slate-700">
                     {st.phase}
                   </span>
+                  {idx < steps.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className="hidden lg:block h-px flex-1 bg-slate-200"
+                    />
+                  )}
                 </div>
+
                 <h3 className="mt-5 text-base font-bold text-slate-900">
                   {st.title}
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-slate-600">
                   {st.text}
                 </p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -296,7 +286,7 @@ export default function Home() {
       {/* 04 / SELECTED CASE STUDIES                              */}
       {/* ======================================================== */}
       <section id="case-studies" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-slate-200/80">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-slate-200/80">
           <div>
             <span className="badge">04 / FIELD SCENARIOS</span>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
@@ -308,27 +298,27 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
           {/* Case 1 */}
-          <article className="group rounded-3xl border border-slate-200/80 bg-white/85 p-8 shadow-glass backdrop-blur-xl transition hover:shadow-glass-hover hover:border-indigo-300">
+          <article className="group rounded-2xl border border-slate-200/90 bg-white p-8 shadow-sm transition hover:shadow-md hover:border-indigo-300">
             <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-600">
               PROJECT DELIVERY / SCHEDULE INTEGRITY
             </span>
             <h3 className="mt-3 text-xl font-bold text-slate-900">
               Identify critical path slippage 3 weeks before baseline rupture.
             </h3>
-            
+
             <dl className="mt-6 space-y-4 text-xs">
-              <div className="rounded-2xl border border-amber-200/70 bg-amber-50/60 p-4">
-                <dt className="font-bold text-amber-800 uppercase text-[10px] tracking-wider">
+              <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 p-4">
+                <dt className="font-bold text-amber-900 uppercase text-[10px] tracking-wider">
                   Operational Bottleneck
                 </dt>
                 <dd className="mt-1 text-slate-700 leading-relaxed">
                   Subcontractor piping pre-fabrication reports 95% complete while critical hydrotest welds remain delayed on site.
                 </dd>
               </div>
-              <div className="rounded-2xl border border-indigo-200/70 bg-indigo-50/60 p-4">
-                <dt className="font-bold text-indigo-800 uppercase text-[10px] tracking-wider">
+              <div className="rounded-xl border border-indigo-200/80 bg-indigo-50/70 p-4">
+                <dt className="font-bold text-indigo-900 uppercase text-[10px] tracking-wider">
                   KurvaUp Resolution
                 </dt>
                 <dd className="mt-1 text-slate-700 leading-relaxed">
@@ -349,29 +339,29 @@ export default function Home() {
           </article>
 
           {/* Case 2 */}
-          <article className="group rounded-3xl border border-slate-200/80 bg-white/85 p-8 shadow-glass backdrop-blur-xl transition hover:shadow-glass-hover hover:border-cyan-300">
-            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-cyan-600">
+          <article className="group rounded-2xl border border-slate-200/90 bg-white p-8 shadow-sm transition hover:shadow-md hover:border-cyan-300">
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-cyan-700">
               QUALITY ASSURANCE / VENDOR INTEGRITY
             </span>
             <h3 className="mt-3 text-xl font-bold text-slate-900">
               Trace recurring weld porosity patterns across subcontractor tiers.
             </h3>
-            
+
             <dl className="mt-6 space-y-4 text-xs">
-              <div className="rounded-2xl border border-rose-200/70 bg-rose-50/60 p-4">
-                <dt className="font-bold text-rose-800 uppercase text-[10px] tracking-wider">
+              <div className="rounded-xl border border-rose-200/80 bg-rose-50/70 p-4">
+                <dt className="font-bold text-rose-900 uppercase text-[10px] tracking-wider">
                   Operational Bottleneck
                 </dt>
                 <dd className="mt-1 text-slate-700 leading-relaxed">
                   Field inspection logs and non-conformance records remain buried in PDF archives across separate site offices.
                 </dd>
               </div>
-              <div className="rounded-2xl border border-cyan-200/70 bg-cyan-50/60 p-4">
-                <dt className="font-bold text-cyan-800 uppercase text-[10px] tracking-wider">
+              <div className="rounded-xl border border-cyan-200/80 bg-cyan-50/70 p-4">
+                <dt className="font-bold text-cyan-900 uppercase text-[10px] tracking-wider">
                   KurvaUp Resolution
                 </dt>
                 <dd className="mt-1 text-slate-700 leading-relaxed">
-                  QA/QC Intelligence correlates inspection records to identify a specific flange lot failure cluster, preventing defective installations.
+                  QualiCore AI correlates inspection records to identify a specific flange lot failure cluster, preventing defective installations.
                 </dd>
               </div>
             </dl>
@@ -379,7 +369,7 @@ export default function Home() {
             <div className="mt-6 pt-4 border-t border-slate-100">
               <Link
                 href="/products/qaqc-intelligence"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-600 hover:text-cyan-700"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-700 hover:text-cyan-800"
               >
                 <span>Explore quality intelligence</span>
                 <ArrowRight size={15} />
@@ -393,15 +383,13 @@ export default function Home() {
       {/* 05 / ENGINEERING DISCIPLINE (WHY KURVAUP)               */}
       {/* ======================================================== */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
-        <div className="rounded-3xl border border-slate-200/80 bg-white/80 p-8 sm:p-12 shadow-glass backdrop-blur-xl">
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-8 sm:p-12 shadow-sm">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
             <div>
               <span className="badge">05 / ENGINEERING DISCIPLINE</span>
               <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900">
                 Built close to the{' '}
-                <span className="bg-gradient-to-r from-indigo-600 to-cyan-600 bg-clip-text text-transparent">
-                  site reality.
-                </span>
+                <span className="text-indigo-600">site reality.</span>
               </h2>
               <p className="mt-4 text-sm text-slate-600 leading-relaxed">
                 We believe in industrial rigor, auditable models, and absolute data sovereignty for capital programs.
@@ -415,7 +403,7 @@ export default function Home() {
               </Link>
             </div>
 
-            <div className="lg:col-span-2 space-y-6">
+            <div className="lg:col-span-2 space-y-5">
               {[
                 {
                   title: 'Industrial context over generic AI',
@@ -430,7 +418,7 @@ export default function Home() {
                   text: 'Project controls models can deploy in isolated enterprise environments with strict subcontractor access boundaries.',
                 },
               ].map((item) => (
-                <div key={item.title} className="rounded-2xl border border-slate-200/70 bg-slate-50/60 p-5">
+                <div key={item.title} className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-5">
                   <h3 className="text-base font-bold text-slate-900">{item.title}</h3>
                   <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">{item.text}</p>
                 </div>
@@ -443,11 +431,8 @@ export default function Home() {
       {/* ======================================================== */}
       {/* 06 / CONTACT CTA                                        */}
       {/* ======================================================== */}
-      <section id="contact" className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <div className="relative overflow-hidden rounded-3xl border border-indigo-200 bg-gradient-to-br from-indigo-900 via-indigo-950 to-slate-900 p-8 sm:p-14 text-white shadow-xl">
-          <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-cyan-400/20 blur-3xl" />
-          <div className="pointer-events-none absolute -left-20 -bottom-20 h-80 w-80 rounded-full bg-indigo-500/20 blur-3xl" />
-
+      <section id="contact" className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+        <div className="relative overflow-hidden rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-900 via-indigo-950 to-slate-900 p-8 sm:p-14 text-white shadow-xl">
           <div className="relative max-w-3xl">
             <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-300">
               PREPARE YOUR NEXT CAPITAL CAMPAIGN
@@ -476,36 +461,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* ======================================================== */}
-      {/* FOOTER                                                  */}
-      {/* ======================================================== */}
-      <footer className="mx-auto max-w-7xl px-4 pt-12 pb-8 sm:px-6 border-t border-slate-200/80">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-3">
-            <Image
-              src="/kurvaup-logo.png"
-              alt="KurvaUp AI Logo"
-              width={32}
-              height={32}
-              className="h-8 w-8 rounded-lg object-contain shadow-sm"
-            />
-            <span className="text-sm font-bold text-slate-900">KurvaUp AI Lab</span>
-            <span className="text-xs text-slate-400">· Autonomous Project Controls</span>
-          </div>
-
-          <nav className="flex flex-wrap items-center gap-6 text-xs font-medium text-slate-600">
-            <Link href="/products" className="hover:text-slate-900">Products</Link>
-            <Link href="/about" className="hover:text-slate-900">Studio</Link>
-            <Link href="/feedback" className="hover:text-slate-900">Feedback</Link>
-            <Link href="/login" className="hover:text-slate-900">Client Portal</Link>
-          </nav>
-
-          <small className="text-xs text-slate-400">
-            © {new Date().getFullYear()} KurvaUp AI Lab. All rights reserved.
-          </small>
-        </div>
-      </footer>
     </main>
   )
 }

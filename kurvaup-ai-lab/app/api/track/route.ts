@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { checkRateLimit, getClientIp } from '@/lib/rateLimit'
 
 const allowed = new Set([
   'page_view',
@@ -12,6 +13,15 @@ const allowed = new Set([
 ])
 
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req)
+  const rl = checkRateLimit(`track:${ip}`, 60, 60 * 1000)
+  if (!rl.ok) {
+    return NextResponse.json(
+      { ok: false, error: 'Too many requests.' },
+      { status: 429, headers: { 'Retry-After': String(rl.retryAfterSec) } }
+    )
+  }
+
   const body = await req.json().catch(() => null)
   if (!body || !allowed.has(body.event)) {
     return NextResponse.json({ ok: false, error: 'Invalid event' }, { status: 400 })

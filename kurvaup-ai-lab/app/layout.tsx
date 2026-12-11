@@ -2,6 +2,7 @@ import './globals.css'
 import type { Metadata } from 'next'
 import { Plus_Jakarta_Sans } from 'next/font/google'
 import { Navbar } from '@/components/Navbar'
+import { Footer } from '@/components/Footer'
 import { AnalyticsTracker } from '@/components/AnalyticsTracker'
 import { GoogleAnalytics } from '@/components/GoogleAnalytics'
 import { ClientScene } from '@/components/three/ClientScene'
@@ -128,6 +129,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="flex-1">
               {children}
             </div>
+            <Footer />
           </div>
         </SmoothScroll>
       </body>

@@ -61,7 +61,7 @@ export function CockpitShowcase() {
             aria-selected={activeTab === 'scurve'}
             aria-controls="panel-scurve"
             onClick={() => setActiveTab('scurve')}
-            className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition-all ${
+            className={`shrink-0 whitespace-nowrap flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition-all ${
               activeTab === 'scurve'
                 ? 'bg-white text-indigo-700 border border-slate-200 shadow-sm font-semibold'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
@@ -78,7 +78,7 @@ export function CockpitShowcase() {
             aria-selected={activeTab === 'qaqc'}
             aria-controls="panel-qaqc"
             onClick={() => setActiveTab('qaqc')}
-            className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition-all ${
+            className={`shrink-0 whitespace-nowrap flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition-all ${
               activeTab === 'qaqc'
                 ? 'bg-white text-indigo-700 border border-slate-200 shadow-sm font-semibold'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
@@ -95,7 +95,7 @@ export function CockpitShowcase() {
             aria-selected={activeTab === 'workforce'}
             aria-controls="panel-workforce"
             onClick={() => setActiveTab('workforce')}
-            className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition-all ${
+            className={`shrink-0 whitespace-nowrap flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium transition-all ${
               activeTab === 'workforce'
                 ? 'bg-white text-indigo-700 border border-slate-200 shadow-sm font-semibold'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
@@ -131,8 +131,12 @@ export function CockpitShowcase() {
                 </div>
 
                 {/* S-Curve Graphic representation */}
-                <div className="relative h-56 sm:h-64 w-full bg-white rounded-xl border border-slate-200/70 p-2 shadow-inner">
-                  <svg className="w-full h-full overflow-visible" viewBox="0 0 500 200" preserveAspectRatio="none">
+                <div className="relative flex flex-col sm:block h-auto sm:h-64 w-full bg-white rounded-xl border border-slate-200/70 p-2 shadow-inner">
+                  {/* Inline on mobile, floating on sm+ so S-Curve is never occluded */}
+                  <div className="mb-2 inline-flex self-start sm:mb-0 sm:absolute sm:right-4 sm:top-4 z-10 rounded-xl border border-amber-200 bg-amber-50/95 px-3 py-1.5 text-[11px] font-mono font-semibold text-amber-800 shadow-sm backdrop-blur">
+                    ⚠ Delay Variance: +14.2 Days (Subcontractor B-08)
+                  </div>
+                  <svg className="w-full h-48 sm:h-full overflow-visible" viewBox="0 0 500 200" preserveAspectRatio="none">
                     <defs>
                       <linearGradient id="lightActualGradient" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stopColor="#4F46E5" stopOpacity="0.2" />
@@ -195,11 +199,6 @@ export function CockpitShowcase() {
                     <circle cx="280" cy="92" r="5" fill="#4F46E5" stroke="#FFFFFF" strokeWidth="2" />
                     <circle cx="490" cy="70" r="4" fill="#D97706" stroke="#FFFFFF" strokeWidth="1.5" />
                   </svg>
-
-                  {/* Floating Metric Flag */}
-                  <div className="absolute right-4 top-4 rounded-xl border border-amber-200 bg-amber-50/95 px-3 py-1.5 text-[11px] font-mono font-semibold text-amber-800 shadow-sm backdrop-blur">
-                    ⚠ Delay Variance: +14.2 Days (Subcontractor B-08)
-                  </div>
                 </div>
 
                 <div className="mt-3 flex justify-between text-[11px] font-mono text-slate-500">
@@ -355,8 +354,8 @@ export function CockpitShowcase() {
         {/* Cockpit Footer Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 bg-slate-50/80 px-4 py-3 sm:px-6 text-xs text-slate-500">
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="font-medium">Interactive Operational Telemetry</span>
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            <span className="font-medium">Interactive Sample Telemetry</span>
           </div>
           <Link
             href={activeProductLink.href}

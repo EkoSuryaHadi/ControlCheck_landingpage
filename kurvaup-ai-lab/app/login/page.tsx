@@ -3,7 +3,7 @@
 import { FormEvent, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, ArrowUpRight, Lock, Mail, ShieldCheck, Sparkles } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Lock, Mail, ShieldCheck } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 
 export default function LoginPage() {
@@ -31,13 +31,8 @@ export default function LoginPage() {
 
   return (
     <main className="relative z-10 mx-auto flex min-h-[82vh] max-w-lg items-center px-4 py-16 sm:px-6">
-      <div className="relative w-full overflow-hidden rounded-3xl border border-slate-200/90 bg-white/85 p-8 shadow-glass backdrop-blur-2xl sm:p-10">
-        {/* Soft radial glow */}
-        <div className="pointer-events-none absolute -right-20 -top-20 h-52 w-52 rounded-full bg-indigo-500/10 blur-3xl" />
-        <div className="pointer-events-none absolute -left-20 -bottom-20 h-52 w-52 rounded-full bg-cyan-500/10 blur-3xl" />
-
+      <div className="relative w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-8 shadow-sm sm:p-10">
         <div className="relative">
-          {/* Back link */}
           <Link
             href="/"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 transition hover:text-slate-900 mb-6"
@@ -50,9 +45,8 @@ export default function LoginPage() {
               <Lock size={12} className="text-indigo-600" />
               <span>CLIENT & ADMIN PORTAL</span>
             </span>
-            <span className="text-[11px] font-mono font-medium text-emerald-600 flex items-center gap-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              ENCRYPTED
+            <span className="text-[11px] font-mono font-medium text-slate-500">
+              TLS SESSION
             </span>
           </div>
 
@@ -60,16 +54,17 @@ export default function LoginPage() {
             Sign in to KurvaUp
           </h1>
           <p className="mt-2 text-sm text-slate-600">
-            Access project telemetry, model calibration, and telemetry logs.
+            Access project validation telemetry, feedback logs, and internal briefings.
           </p>
 
           <form onSubmit={submit} className="mt-8 space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5 font-mono">
+              <label htmlFor="login-email" className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5 font-mono">
                 Work Email
               </label>
               <div className="relative">
                 <input
+                  id="login-email"
                   className="input pl-10"
                   type="email"
                   placeholder="name@enterprise.com"
@@ -82,11 +77,12 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5 font-mono">
+              <label htmlFor="login-password" className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5 font-mono">
                 Authorized Password
               </label>
               <div className="relative">
                 <input
+                  id="login-password"
                   className="input pl-10"
                   type="password"
                   placeholder="••••••••••••"
@@ -120,13 +116,12 @@ export default function LoginPage() {
             )}
           </form>
 
-          {/* Footer security tag */}
-          <div className="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+          <div className="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
             <span className="flex items-center gap-1.5">
               <ShieldCheck size={14} className="text-slate-400" />
-              <span>Multi-Tenant Enterprise Isolation</span>
+              <span>Access & password resets managed by KurvaUp Admin</span>
             </span>
-            <Link href="/submit-idea" className="text-indigo-600 hover:underline">
+            <Link href="/submit-idea" className="font-semibold text-indigo-600 hover:underline">
               Request access
             </Link>
           </div>

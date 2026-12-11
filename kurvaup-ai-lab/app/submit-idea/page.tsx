@@ -7,16 +7,42 @@ import { ArrowLeft, CheckCircle2, Lightbulb, Send } from 'lucide-react'
 import { products } from '@/data/products'
 import { trackEvent } from '@/lib/analytics'
 
+type IntakeIntent = 'briefing' | 'early-access' | 'challenge'
+
+const INTENT_OPTIONS: Array<{ id: IntakeIntent; label: string; hint: string }> = [
+  {
+    id: 'briefing',
+    label: 'Executive Briefing',
+    hint: 'Walk through platform capabilities for your capital project or PMO.',
+  },
+  {
+    id: 'early-access',
+    label: 'Early Access',
+    hint: 'Request sandbox credentials or pilot deployment for a specific engine.',
+  },
+  {
+    id: 'challenge',
+    label: 'Custom Engine',
+    hint: 'Propose a specific schedule, cost, QA/QC, or workforce automation challenge.',
+  },
+]
+
 function SubmitIdeaForm() {
   const searchParams = useSearchParams()
   const productSlug = searchParams.get('product') || ''
   const matchedProduct = products.find((p) => p.slug === productSlug)
 
+  const [intent, setIntent] = useState<IntakeIntent>(
+    matchedProduct ? 'early-access' : 'briefing'
+  )
   const [state, setState] = useState({
     name: '',
     email: '',
     role: '',
-    problem: matchedProduct ? `Requesting early access / technical briefing for ${matchedProduct.name} (${matchedProduct.category}).` : '',
+    problem: matchedProduct
+      ? `Requesting early access / technical briefing for ${matchedProduct.name} (${matchedProduct.category}).`
+      : '',
+    website: '',
   })
   const [status, setStatus] = useState('')
   const [loading, setLoading] = useState(false)
@@ -24,9 +50,12 @@ function SubmitIdeaForm() {
 
   useEffect(() => {
     if (matchedProduct) {
+      setIntent('early-access')
       setState((prev) => ({
         ...prev,
-        problem: prev.problem || `Requesting early access / technical briefing for ${matchedProduct.name} (${matchedProduct.category}).`,
+        problem:
+          prev.problem ||
+          `Requesting early access / technical briefing for ${matchedProduct.name} (${matchedProduct.category}).`,
       }))
     }
   }, [matchedProduct])
@@ -35,10 +64,22 @@ function SubmitIdeaForm() {
     e.preventDefault()
     setLoading(true)
     setStatus('Submitting project brief to lab...')
+
+    const intentLabel =
+      INTENT_OPTIONS.find((item) => item.id === intent)?.label || 'Executive Briefing'
+
+    const payload = {
+      name: state.name,
+      email: state.email,
+      role: state.role ? `[${intentLabel}] ${state.role}` : `[${intentLabel}]`,
+      problem: state.problem,
+      website: state.website,
+    }
+
     const res = await fetch('/api/ideas', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(state),
+      body: JSON.stringify(payload),
     })
     const data = await res.json().catch(() => ({}))
     setLoading(false)
@@ -46,14 +87,16 @@ function SubmitIdeaForm() {
       setStatus(data.error || 'Could not submit brief.')
       return
     }
-    await trackEvent('idea_submit', { path: '/submit-idea' })
+    await trackEvent('idea_submit', { path: '/submit-idea', intent })
     setSuccess(true)
     setStatus('Brief received. Our project controls engineering team will review the specifications.')
-    setState({ name: '', email: '', role: '', problem: '' })
+    setState({ name: '', email: '', role: '', problem: '', website: '' })
   }
 
+  const activeIntent = INTENT_OPTIONS.find((item) => item.id === intent)
+
   return (
-    <div className="mt-10 overflow-hidden rounded-3xl border border-slate-200/90 bg-white/85 p-8 shadow-glass backdrop-blur-xl sm:p-10">
+    <div className="mt-10 overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-8 shadow-sm sm:p-10">
       {success ? (
         <div className="py-12 text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
@@ -64,6 +107,7 @@ function SubmitIdeaForm() {
             {status}
           </p>
           <button
+            type="button"
             onClick={() => setSuccess(false)}
             className="btn-secondary mt-6"
           >
@@ -72,14 +116,60 @@ function SubmitIdeaForm() {
         </div>
       ) : (
         <form onSubmit={submit} className="space-y-6">
+          {/* Intent Selector */}
+          <div>
+            <span className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2 font-mono">
+              Inquiry Type
+            </span>
+            <div
+              role="group"
+              aria-label="Select inquiry type"
+              className="grid gap-2 sm:grid-cols-3 rounded-2xl border border-slate-200 bg-slate-50 p-1.5"
+            >
+              {INTENT_OPTIONS.map((opt) => {
+                const active = intent === opt.id
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setIntent(opt.id)}
+                    className={`rounded-xl px-3.5 py-2.5 text-xs font-semibold transition ${
+                      active
+                        ? 'bg-white text-indigo-700 border border-slate-200 shadow-sm'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                )
+              })}
+            </div>
+            {activeIntent && (
+              <p className="mt-2 text-xs text-slate-500">{activeIntent.hint}</p>
+            )}
+          </div>
+
           {matchedProduct && (
             <div className="rounded-2xl border border-indigo-200 bg-indigo-50/80 p-4 flex items-center justify-between text-xs">
               <span className="font-semibold text-indigo-900">
                 Inquiring About: <strong className="font-bold">{matchedProduct.name}</strong>
               </span>
-              <span className="badge">{matchedProduct.status}</span>
+              <span className="badge">{matchedProduct.availability}</span>
             </div>
           )}
+
+          {/* Honeypot field for bot filtering */}
+          <input
+            type="text"
+            name="website"
+            value={state.website}
+            onChange={(e) => setState({ ...state, website: e.target.value })}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
 
           <div className="grid gap-6 md:grid-cols-2">
             <div>
@@ -149,7 +239,15 @@ function SubmitIdeaForm() {
               disabled={loading}
               className="btn-primary"
             >
-              <span>{loading ? 'Submitting Brief...' : 'Request Technical Briefing'}</span>
+              <span>
+                {loading
+                  ? 'Submitting Brief...'
+                  : intent === 'early-access'
+                  ? 'Request Early Access'
+                  : intent === 'challenge'
+                  ? 'Submit Project Challenge'
+                  : 'Request Technical Briefing'}
+              </span>
               <Send size={15} />
             </button>
             {status && !success && (
@@ -185,7 +283,7 @@ export default function SubmitIdea() {
         </p>
       </div>
 
-      <Suspense fallback={<div className="mt-10 p-12 text-center text-slate-400">Loading form...</div>}>
+      <Suspense fallback={<div className="mt-10 p-12 text-center text-slate-500">Loading form...</div>}>
         <SubmitIdeaForm />
       </Suspense>
     </main>

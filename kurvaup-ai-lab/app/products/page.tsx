@@ -1,5 +1,5 @@
-import { ProductCard } from '@/components/ProductCard'
 import { products } from '@/data/products'
+import { ProductCatalogClient } from '@/components/ProductCatalogClient'
 import Link from 'next/link'
 import { ArrowLeft, Sparkles } from 'lucide-react'
 
@@ -12,7 +12,6 @@ export const metadata = {
 export default function ProductsPage() {
   return (
     <main className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
-      {/* Back button & Tag */}
       <div className="flex items-center justify-between">
         <Link
           href="/"
@@ -27,7 +26,6 @@ export default function ProductsPage() {
         </span>
       </div>
 
-      {/* Header */}
       <div className="mt-6 max-w-2xl">
         <p className="font-mono text-xs font-bold uppercase tracking-wider text-indigo-600">
           OPERATIONAL SUITE
@@ -40,12 +38,7 @@ export default function ProductsPage() {
         </p>
       </div>
 
-      {/* Product Grid */}
-      <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {products.map((p) => (
-          <ProductCard key={p.slug} product={p} />
-        ))}
-      </div>
+      <ProductCatalogClient products={products} />
     </main>
   )
 }

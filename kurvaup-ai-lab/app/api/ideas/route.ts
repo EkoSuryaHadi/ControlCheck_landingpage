@@ -1,8 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { checkRateLimit, getClientIp } from '@/lib/rateLimit'
 
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req)
+  const rl = checkRateLimit(`ideas:${ip}`, 5, 10 * 60 * 1000)
+  if (!rl.ok) {
+    return NextResponse.json(
+      { ok: false, error: 'Too many submissions. Please try again later.' },
+      { status: 429, headers: { 'Retry-After': String(rl.retryAfterSec) } }
+    )
+  }
+
   const body = await req.json().catch(() => null)
+  if (typeof body?.website === 'string' && body.website.trim().length > 0) {
+    return NextResponse.json({ ok: true })
+  }
   const problem = typeof body?.problem === 'string' ? body.problem.trim() : ''
   const name = typeof body?.name === 'string' ? body.name.trim().slice(0, 120) : null
   const email = typeof body?.email === 'string' ? body.email.trim().slice(0, 160) : null
