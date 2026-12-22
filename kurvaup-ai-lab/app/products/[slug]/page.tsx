@@ -14,7 +14,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   if (!product) return {}
 
   return {
-    title: `${product.name} | KurvaUp AI Lab`,
+    title: product.name,
     description: product.summary,
     openGraph: {
       title: `${product.name} | KurvaUp AI Lab`,

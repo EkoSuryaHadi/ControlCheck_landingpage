@@ -397,8 +397,8 @@ export default async function AdminDashboard() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="h-2 w-2 rounded-full bg-indigo-600" />
-            <p className="font-mono text-xs font-semibold tracking-[.22em] text-indigo-600">
+            <span className="h-2 w-2 rounded-full bg-black" />
+            <p className="font-mono text-xs font-semibold tracking-[.22em] text-black">
               ADMIN ANALYTICS · V2
             </p>
           </div>
@@ -434,7 +434,7 @@ export default async function AdminDashboard() {
               </h2>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-right">
+            <div className=" border border-slate-200 bg-slate-50 px-3 py-2 text-right">
               <p className="text-xs font-medium text-slate-500">7-day growth</p>
               <p
                 className={`font-mono text-sm font-bold ${
@@ -472,7 +472,7 @@ export default async function AdminDashboard() {
                   </p>
                 </div>
 
-                <p className="font-mono text-4xl font-bold text-indigo-600">
+                <p className="font-mono text-4xl font-bold text-black">
                   {bestProduct.pvs}
                   <span className="text-lg font-semibold text-slate-400">/100</span>
                 </p>
@@ -480,13 +480,13 @@ export default async function AdminDashboard() {
 
               <div className="mt-5 h-2 overflow-hidden rounded-full bg-slate-200">
                 <div
-                  className="h-full rounded-full bg-indigo-600"
+                  className="h-full rounded-full bg-black"
                   style={{ width: `${bestProduct.pvs}%` }}
                 />
               </div>
 
               <div className="mt-6 grid grid-cols-3 gap-3 text-center">
-                <div className="rounded-xl border border-slate-200/70 bg-slate-50 p-3">
+                <div className=" border border-slate-200/70 bg-slate-50 p-3">
                   <p className="font-mono text-lg font-bold text-slate-900">
                     {bestProduct.uniqueVisitors}
                   </p>
@@ -495,7 +495,7 @@ export default async function AdminDashboard() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-slate-200/70 bg-slate-50 p-3">
+                <div className=" border border-slate-200/70 bg-slate-50 p-3">
                   <p className="font-mono text-lg font-bold text-slate-900">
                     {bestProduct.conversion}%
                   </p>
@@ -504,7 +504,7 @@ export default async function AdminDashboard() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-slate-200/70 bg-slate-50 p-3">
+                <div className=" border border-slate-200/70 bg-slate-50 p-3">
                   <p className="font-mono text-lg font-bold text-slate-900">
                     {bestProduct.retention}%
                   </p>

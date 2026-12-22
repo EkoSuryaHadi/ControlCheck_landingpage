@@ -2,8 +2,6 @@
 
 import { FormEvent, Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
-import Link from 'next/link'
-import { ArrowLeft, CheckCircle2, MessageSquare, Send } from 'lucide-react'
 import { products } from '@/data/products'
 import { trackEvent } from '@/lib/analytics'
 
@@ -32,7 +30,7 @@ function FeedbackForm() {
   async function submit(e: FormEvent) {
     e.preventDefault()
     setLoading(true)
-    setStatus('Submitting feedback to lab...')
+    setStatus('Sending your feedback...')
     const res = await fetch('/api/feedback', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -49,21 +47,18 @@ function FeedbackForm() {
       path: '/feedback',
     })
     setSuccess(true)
-    setStatus('Thank you. Your field feedback has been recorded by our engineers.')
+    setStatus('Thank you. Our engineers will read it.')
     setState({ name: '', email: '', product: '', rating: '5', message: '', website: '' })
   }
 
   const selectedProduct = products.find((p) => p.slug === state.product)
 
   return (
-    <div className="mt-10 overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-8 shadow-sm sm:p-10">
+    <div className="mt-12 border-t-2 border-black pt-10">
       {success ? (
-        <div className="py-12 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
-            <CheckCircle2 size={32} />
-          </div>
-          <h3 className="mt-4 text-2xl font-bold text-slate-900">Feedback Logged</h3>
-          <p className="mt-2 text-sm text-slate-600 max-w-md mx-auto">
+        <div role="status" className="py-6">
+          <h3 className="text-[28px] font-bold leading-tight">Feedback received</h3>
+          <p className="mt-3 max-w-[34em] text-mute">
             {status}
           </p>
           <button
@@ -71,18 +66,15 @@ function FeedbackForm() {
             onClick={() => setSuccess(false)}
             className="btn-secondary mt-6"
           >
-            Send Another Note
+            Send more feedback
           </button>
         </div>
       ) : (
-        <form onSubmit={submit} className="space-y-6">
+        <form onSubmit={submit} className="space-y-8">
           {selectedProduct && (
-            <div className="rounded-2xl border border-indigo-100 bg-indigo-50/70 p-4 flex items-center justify-between text-xs">
-              <span className="font-semibold text-indigo-900">
-                Calibrating Model: <strong className="font-bold">{selectedProduct.name}</strong>
-              </span>
-              <span className="badge">{selectedProduct.category}</span>
-            </div>
+            <p className="bg-wash px-5 py-4">
+              About <strong>{selectedProduct.name}</strong>
+            </p>
           )}
 
           {/* Honeypot field for bot filtering */}
@@ -99,8 +91,8 @@ function FeedbackForm() {
 
           <div className="grid gap-6 md:grid-cols-2">
             <div>
-              <label htmlFor="feedback-name" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2 font-mono">
-                Your Name (Optional)
+              <label htmlFor="feedback-name" className="field-label">
+                Your name (optional)
               </label>
               <input
                 id="feedback-name"
@@ -112,8 +104,8 @@ function FeedbackForm() {
             </div>
 
             <div>
-              <label htmlFor="feedback-email" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2 font-mono">
-                Work Email (Optional)
+              <label htmlFor="feedback-email" className="field-label">
+                Work email (optional)
               </label>
               <input
                 id="feedback-email"
@@ -128,8 +120,8 @@ function FeedbackForm() {
 
           <div className="grid gap-6 md:grid-cols-2">
             <div>
-              <label htmlFor="feedback-product" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2 font-mono">
-                Target Product Engine
+              <label htmlFor="feedback-product" className="field-label">
+                Product
               </label>
               <select
                 id="feedback-product"
@@ -137,7 +129,7 @@ function FeedbackForm() {
                 value={state.product}
                 onChange={(e) => setState({ ...state, product: e.target.value })}
               >
-                <option value="">General Lab Feedback</option>
+                <option value="">General feedback</option>
                 {products.map((p) => (
                   <option value={p.slug} key={p.slug}>
                     {p.name} ({p.category})
@@ -147,8 +139,8 @@ function FeedbackForm() {
             </div>
 
             <div>
-              <label htmlFor="feedback-rating" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2 font-mono">
-                Utility Score Rating
+              <label htmlFor="feedback-rating" className="field-label">
+                How useful is it?
               </label>
               <select
                 id="feedback-rating"
@@ -156,18 +148,18 @@ function FeedbackForm() {
                 value={state.rating}
                 onChange={(e) => setState({ ...state, rating: e.target.value })}
               >
-                <option value="5">★★★★★ 5 - Mission Critical</option>
-                <option value="4">★★★★☆ 4 - High Value</option>
-                <option value="3">★★★☆☆ 3 - Moderate Utility</option>
-                <option value="2">★★☆☆☆ 2 - Needs Calibration</option>
-                <option value="1">★☆☆☆☆ 1 - Substantial Gaps</option>
+                <option value="5">5, essential</option>
+                <option value="4">4, very useful</option>
+                <option value="3">3, somewhat useful</option>
+                <option value="2">2, needs work</option>
+                <option value="1">1, not useful yet</option>
               </select>
             </div>
           </div>
 
           <div>
-            <label htmlFor="feedback-message" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2 font-mono">
-              Field Observations & Recommendations
+            <label htmlFor="feedback-message" className="field-label">
+              Your feedback
             </label>
             <textarea
               id="feedback-message"
@@ -186,11 +178,12 @@ function FeedbackForm() {
               disabled={loading}
               className="btn-primary"
             >
-              <span>{loading ? 'Transmitting...' : 'Submit Field Feedback'}</span>
-              <Send size={15} />
+              <span>{loading ? 'Sending...' : 'Send feedback'}</span>
             </button>
             {status && !success && (
-              <p className="text-xs text-rose-600 font-medium">{status}</p>
+              <p role="alert" className={`font-semibold ${loading ? '' : 'text-[#b3261e]'}`}>
+                {status}
+              </p>
             )}
           </div>
         </form>
@@ -201,28 +194,13 @@ function FeedbackForm() {
 
 export default function Feedback() {
   return (
-    <main className="relative z-10 mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:py-20">
-      <Link
-        href="/"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 transition hover:text-slate-900 mb-6"
-      >
-        <ArrowLeft size={14} /> Back to Home
-      </Link>
+    <main id="main-content" className="mx-auto w-full max-w-4xl px-5 py-[clamp(48px,6vw,96px)] text-lg sm:px-10">
+      <h1 className="display text-[clamp(38px,5vw,68px)]">Give feedback</h1>
+      <p className="mt-6 max-w-[34em] text-pretty text-[clamp(18px,1.5vw,21px)]">
+        Tell us what worked on site, what did not, and what you would need before using it every week.
+      </p>
 
-      <div className="max-w-2xl">
-        <span className="badge">
-          <MessageSquare size={12} className="text-indigo-600" />
-          <span>FIELD TELEMETRY & FEEDBACK</span>
-        </span>
-        <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
-          Help Calibrate Our Engines
-        </h1>
-        <p className="mt-3 text-base text-slate-600 leading-relaxed">
-          Tell us what worked on site, what variances occurred, or what additional integrations would accelerate your project controls workflows.
-        </p>
-      </div>
-
-      <Suspense fallback={<div className="mt-10 p-12 text-center text-slate-500">Loading form...</div>}>
+      <Suspense fallback={<p className="mt-12">Loading form...</p>}>
         <FeedbackForm />
       </Suspense>
     </main>
