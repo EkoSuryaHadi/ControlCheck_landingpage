@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Practical AI products for project control, engineering, analytics, and assurance.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#07111f',
-    theme_color: '#07111f',
+    background_color: '#ffffff',
+    theme_color: '#000000',
     icons: [
       {
         src: '/icon.svg',

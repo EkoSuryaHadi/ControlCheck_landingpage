@@ -3,7 +3,6 @@
 import { FormEvent, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, ArrowUpRight, Lock, Mail, ShieldCheck } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 
 export default function LoginPage() {
@@ -30,103 +29,59 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="relative z-10 mx-auto flex min-h-[82vh] max-w-lg items-center px-4 py-16 sm:px-6">
-      <div className="relative w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-8 shadow-sm sm:p-10">
-        <div className="relative">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 transition hover:text-slate-900 mb-6"
-          >
-            <ArrowLeft size={14} /> Back to studio
-          </Link>
+    <main id="main-content" className="mx-auto w-full max-w-lg px-5 py-[clamp(48px,8vw,120px)] text-lg sm:px-10">
+      <h1 className="display text-[clamp(36px,4.6vw,56px)]">Sign in to KurvaUp</h1>
+      <p className="mt-5 text-mute">For clients and the KurvaUp team.</p>
 
-          <div className="flex items-center justify-between">
-            <span className="badge">
-              <Lock size={12} className="text-indigo-600" />
-              <span>CLIENT & ADMIN PORTAL</span>
-            </span>
-            <span className="text-[11px] font-mono font-medium text-slate-500">
-              TLS SESSION
-            </span>
-          </div>
-
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900">
-            Sign in to KurvaUp
-          </h1>
-          <p className="mt-2 text-sm text-slate-600">
-            Access project validation telemetry, feedback logs, and internal briefings.
-          </p>
-
-          <form onSubmit={submit} className="mt-8 space-y-4">
-            <div>
-              <label htmlFor="login-email" className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5 font-mono">
-                Work Email
-              </label>
-              <div className="relative">
-                <input
-                  id="login-email"
-                  className="input pl-10"
-                  type="email"
-                  placeholder="name@enterprise.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-                <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-              </div>
-            </div>
-
-            <div>
-              <label htmlFor="login-password" className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5 font-mono">
-                Authorized Password
-              </label>
-              <div className="relative">
-                <input
-                  id="login-password"
-                  className="input pl-10"
-                  type="password"
-                  placeholder="••••••••••••"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                />
-                <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="btn-primary w-full mt-2"
-            >
-              {loading ? (
-                <span>Authenticating credentials...</span>
-              ) : (
-                <>
-                  <span>Sign In to Console</span>
-                  <ArrowUpRight size={16} />
-                </>
-              )}
-            </button>
-
-            {message && (
-              <div className="rounded-xl border border-rose-200 bg-rose-50/80 p-3 text-xs text-rose-700 font-medium">
-                {message}
-              </div>
-            )}
-          </form>
-
-          <div className="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-            <span className="flex items-center gap-1.5">
-              <ShieldCheck size={14} className="text-slate-400" />
-              <span>Access & password resets managed by KurvaUp Admin</span>
-            </span>
-            <Link href="/submit-idea" className="font-semibold text-indigo-600 hover:underline">
-              Request access
-            </Link>
-          </div>
+      <form onSubmit={submit} className="mt-10 space-y-6 border-t-2 border-black pt-8">
+        <div>
+          <label htmlFor="login-email" className="field-label">
+            Work email
+          </label>
+          <input
+            id="login-email"
+            className="input"
+            type="email"
+            autoComplete="email"
+            placeholder="name@company.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
         </div>
-      </div>
+
+        <div>
+          <label htmlFor="login-password" className="field-label">
+            Password
+          </label>
+          <input
+            id="login-password"
+            className="input"
+            type="password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+        </div>
+
+        <button type="submit" disabled={loading} className="btn-primary w-full">
+          {loading ? 'Signing in...' : 'Sign in'}
+        </button>
+
+        {message && (
+          <p role="alert" className="font-semibold text-[#b3261e]">
+            {message}
+          </p>
+        )}
+      </form>
+
+      <p className="mt-8 text-mute">
+        Forgot your password? Contact your KurvaUp admin. No account yet?{' '}
+        <Link href="/submit-idea" className="font-semibold text-black underline underline-offset-4">
+          Request access
+        </Link>
+      </p>
     </main>
   )
 }

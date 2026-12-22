@@ -103,9 +103,9 @@ export function ConversionFunnel({
               </span>
             </div>
 
-            <div className="h-9 overflow-hidden rounded-xl bg-slate-100">
+            <div className="h-9 overflow-hidden  bg-slate-100">
               <div
-                className="flex h-full items-center rounded-xl border border-indigo-200 bg-indigo-600/15 px-3 text-xs font-semibold text-indigo-700"
+                className="flex h-full items-center  border border-black bg-black/15 px-3 text-xs font-semibold text-black"
                 style={{
                   width: `${Math.max(step.value ? 18 : 0, (step.value / funnelMax) * 100)}%`,
                 }}
@@ -141,7 +141,7 @@ export function RecentFeedbackPanel({
 
         <Link
           href="/feedback"
-          className="text-sm font-semibold text-indigo-600 hover:text-indigo-700 hover:underline"
+          className="text-sm font-semibold text-black hover:text-black hover:underline"
         >
           Open form
         </Link>
@@ -155,10 +155,10 @@ export function RecentFeedbackPanel({
             return (
               <div
                 key={feedback.id}
-                className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4"
+                className=" border border-slate-200/80 bg-slate-50/70 p-4"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-xs font-semibold text-indigo-600">
+                  <p className="text-xs font-semibold text-black">
                     {product?.name || 'General feedback'}
                   </p>
                   <span className="font-mono text-xs font-semibold text-slate-600">
@@ -177,7 +177,7 @@ export function RecentFeedbackPanel({
             )
           })
         ) : (
-          <div className="rounded-2xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500">
+          <div className=" border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500">
             No feedback has been submitted yet.
           </div>
         )}
@@ -201,7 +201,7 @@ export function RecentIdeasPanel({ ideas }: { ideas: IdeaRow[] }) {
 
         <Link
           href="/submit-idea"
-          className="text-sm font-semibold text-indigo-600 hover:text-indigo-700 hover:underline"
+          className="text-sm font-semibold text-black hover:text-black hover:underline"
         >
           Open intake form
         </Link>
@@ -212,7 +212,7 @@ export function RecentIdeasPanel({ ideas }: { ideas: IdeaRow[] }) {
           ideas.map((idea) => (
             <div
               key={idea.id}
-              className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 flex flex-col justify-between"
+              className=" border border-slate-200/80 bg-slate-50/70 p-4 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-3">
@@ -233,14 +233,14 @@ export function RecentIdeasPanel({ ideas }: { ideas: IdeaRow[] }) {
               </div>
 
               {idea.email && (
-                <p className="mt-3 pt-2.5 border-t border-slate-200/70 font-mono text-xs text-indigo-600">
+                <p className="mt-3 pt-2.5 border-t border-slate-200/70 font-mono text-xs text-black">
                   {idea.email}
                 </p>
               )}
             </div>
           ))
         ) : (
-          <div className="md:col-span-2 rounded-2xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500">
+          <div className="md:col-span-2  border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500">
             No briefings or product ideas have been submitted yet.
           </div>
         )}
@@ -308,12 +308,12 @@ export function ProductRankingTable({ ranking }: { ranking: ProductRankingItem[]
 
                 <td className="p-4">
                   <div className="flex items-center gap-3">
-                    <span className="min-w-14 font-mono font-semibold text-indigo-600">
+                    <span className="min-w-14 font-mono font-semibold text-black">
                       {r.pvs}/100
                     </span>
                     <div className="h-1.5 w-20 overflow-hidden rounded-full bg-slate-200">
                       <div
-                        className="h-full bg-indigo-600"
+                        className="h-full bg-black"
                         style={{ width: `${r.pvs}%` }}
                       />
                     </div>
@@ -326,7 +326,7 @@ export function ProductRankingTable({ ranking }: { ranking: ProductRankingItem[]
                       r.signal.tone === 'positive'
                         ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                         : r.signal.tone === 'neutral'
-                        ? 'border-indigo-200 bg-indigo-50 text-indigo-700'
+                        ? 'border-black bg-signal text-black'
                         : 'border-amber-200 bg-amber-50 text-amber-800'
                     }`}
                   >

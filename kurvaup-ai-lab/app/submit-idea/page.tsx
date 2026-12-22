@@ -2,8 +2,6 @@
 
 import { FormEvent, Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
-import Link from 'next/link'
-import { ArrowLeft, CheckCircle2, Lightbulb, Send } from 'lucide-react'
 import { products } from '@/data/products'
 import { trackEvent } from '@/lib/analytics'
 
@@ -63,7 +61,7 @@ function SubmitIdeaForm() {
   async function submit(e: FormEvent) {
     e.preventDefault()
     setLoading(true)
-    setStatus('Submitting project brief to lab...')
+    setStatus('Sending your request...')
 
     const intentLabel =
       INTENT_OPTIONS.find((item) => item.id === intent)?.label || 'Executive Briefing'
@@ -89,21 +87,18 @@ function SubmitIdeaForm() {
     }
     await trackEvent('idea_submit', { path: '/submit-idea', intent })
     setSuccess(true)
-    setStatus('Brief received. Our project controls engineering team will review the specifications.')
+    setStatus('Our project controls team will read it and reply to your work email.')
     setState({ name: '', email: '', role: '', problem: '', website: '' })
   }
 
   const activeIntent = INTENT_OPTIONS.find((item) => item.id === intent)
 
   return (
-    <div className="mt-10 overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-8 shadow-sm sm:p-10">
+    <div className="mt-12 border-t-2 border-black pt-10">
       {success ? (
-        <div className="py-12 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
-            <CheckCircle2 size={32} />
-          </div>
-          <h3 className="mt-4 text-2xl font-bold text-slate-900">Brief Received</h3>
-          <p className="mt-2 text-sm text-slate-600 max-w-md mx-auto">
+        <div role="status" className="py-6">
+          <h3 className="text-[28px] font-bold leading-tight">Request received</h3>
+          <p className="mt-3 max-w-[34em] text-mute">
             {status}
           </p>
           <button
@@ -111,20 +106,20 @@ function SubmitIdeaForm() {
             onClick={() => setSuccess(false)}
             className="btn-secondary mt-6"
           >
-            Submit Another Challenge
+            Send another request
           </button>
         </div>
       ) : (
-        <form onSubmit={submit} className="space-y-6">
+        <form onSubmit={submit} className="space-y-8">
           {/* Intent Selector */}
           <div>
-            <span className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2 font-mono">
-              Inquiry Type
+            <span className="field-label">
+              What do you need?
             </span>
             <div
               role="group"
               aria-label="Select inquiry type"
-              className="grid gap-2 sm:grid-cols-3 rounded-2xl border border-slate-200 bg-slate-50 p-1.5"
+              className="grid gap-2.5 sm:grid-cols-3"
             >
               {INTENT_OPTIONS.map((opt) => {
                 const active = intent === opt.id
@@ -134,10 +129,8 @@ function SubmitIdeaForm() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setIntent(opt.id)}
-                    className={`rounded-xl px-3.5 py-2.5 text-xs font-semibold transition ${
-                      active
-                        ? 'bg-white text-indigo-700 border border-slate-200 shadow-sm'
-                        : 'text-slate-600 hover:text-slate-900'
+                    className={`min-h-[48px] border px-4 py-2.5 font-semibold transition-colors ${
+                      active ? 'border-black bg-black text-white' : 'border-[#767676] hover:border-black'
                     }`}
                   >
                     {opt.label}
@@ -146,17 +139,14 @@ function SubmitIdeaForm() {
               })}
             </div>
             {activeIntent && (
-              <p className="mt-2 text-xs text-slate-500">{activeIntent.hint}</p>
+              <p className="mt-3 text-mute">{activeIntent.hint}</p>
             )}
           </div>
 
           {matchedProduct && (
-            <div className="rounded-2xl border border-indigo-200 bg-indigo-50/80 p-4 flex items-center justify-between text-xs">
-              <span className="font-semibold text-indigo-900">
-                Inquiring About: <strong className="font-bold">{matchedProduct.name}</strong>
-              </span>
-              <span className="badge">{matchedProduct.availability}</span>
-            </div>
+            <p className="bg-wash px-5 py-4">
+              About <strong>{matchedProduct.name}</strong>, {matchedProduct.availability.toLowerCase()}
+            </p>
           )}
 
           {/* Honeypot field for bot filtering */}
@@ -173,8 +163,8 @@ function SubmitIdeaForm() {
 
           <div className="grid gap-6 md:grid-cols-2">
             <div>
-              <label htmlFor="brief-name" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2 font-mono">
-                Your Name (Optional)
+              <label htmlFor="brief-name" className="field-label">
+                Your name (optional)
               </label>
               <input
                 id="brief-name"
@@ -187,8 +177,8 @@ function SubmitIdeaForm() {
             </div>
 
             <div>
-              <label htmlFor="brief-email" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2 font-mono">
-                Work Email <span className="text-rose-500">*</span>
+              <label htmlFor="brief-email" className="field-label">
+                Work email <span className="text-[#b3261e]">*</span>
               </label>
               <input
                 id="brief-email"
@@ -196,7 +186,7 @@ function SubmitIdeaForm() {
                 type="email"
                 required
                 maxLength={160}
-                placeholder="elena@bechtel-epc.com"
+                placeholder="name@company.com"
                 value={state.email}
                 onChange={(e) => setState({ ...state, email: e.target.value })}
               />
@@ -204,8 +194,8 @@ function SubmitIdeaForm() {
           </div>
 
           <div>
-            <label htmlFor="brief-role" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2 font-mono">
-              Role, Organization, or Sector
+            <label htmlFor="brief-role" className="field-label">
+              Role, organization or sector
             </label>
             <input
               id="brief-role"
@@ -218,8 +208,8 @@ function SubmitIdeaForm() {
           </div>
 
           <div>
-            <label htmlFor="brief-problem" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2 font-mono">
-              Operational Problem or Tool Request <span className="text-rose-500">*</span>
+            <label htmlFor="brief-problem" className="field-label">
+              What is the problem? <span className="text-[#b3261e]">*</span>
             </label>
             <textarea
               id="brief-problem"
@@ -241,17 +231,18 @@ function SubmitIdeaForm() {
             >
               <span>
                 {loading
-                  ? 'Submitting Brief...'
+                  ? 'Sending...'
                   : intent === 'early-access'
-                  ? 'Request Early Access'
+                  ? 'Request early access'
                   : intent === 'challenge'
-                  ? 'Submit Project Challenge'
-                  : 'Request Technical Briefing'}
+                  ? 'Send request'
+                  : 'Request briefing'}
               </span>
-              <Send size={15} />
             </button>
             {status && !success && (
-              <p className="text-xs text-rose-600 font-medium">{status}</p>
+              <p role="alert" className={`font-semibold ${loading ? '' : 'text-[#b3261e]'}`}>
+                {status}
+              </p>
             )}
           </div>
         </form>
@@ -262,28 +253,13 @@ function SubmitIdeaForm() {
 
 export default function SubmitIdea() {
   return (
-    <main className="relative z-10 mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:py-20">
-      <Link
-        href="/"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 transition hover:text-slate-900 mb-6"
-      >
-        <ArrowLeft size={14} /> Back to Home
-      </Link>
+    <main id="main-content" className="mx-auto w-full max-w-4xl px-5 py-[clamp(48px,6vw,96px)] text-lg sm:px-10">
+      <h1 className="display text-[clamp(38px,5vw,68px)]">Request a briefing</h1>
+      <p className="mt-6 max-w-[34em] text-pretty text-[clamp(18px,1.5vw,21px)]">
+        Tell us about a schedule bottleneck, a claim you cannot verify or a forecast you do not trust. We will show you what the tools can do with it.
+      </p>
 
-      <div className="max-w-2xl">
-        <span className="badge">
-          <Lightbulb size={12} className="text-indigo-600" />
-          <span>PROJECT BRIEFING & CHALLENGE SUBMISSION</span>
-        </span>
-        <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
-          Request Technical Briefing
-        </h1>
-        <p className="mt-3 text-base text-slate-600 leading-relaxed">
-          Describe an active project schedule bottleneck, contractor claim vulnerability, or EVM forecasting challenge for our applied AI lab to evaluate.
-        </p>
-      </div>
-
-      <Suspense fallback={<div className="mt-10 p-12 text-center text-slate-500">Loading form...</div>}>
+      <Suspense fallback={<p className="mt-12">Loading form...</p>}>
         <SubmitIdeaForm />
       </Suspense>
     </main>

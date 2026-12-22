@@ -1,43 +1,19 @@
 import { products } from '@/data/products'
 import { ProductCatalogClient } from '@/components/ProductCatalogClient'
-import Link from 'next/link'
-import { ArrowLeft, Sparkles } from 'lucide-react'
 
 export const metadata = {
-  title: 'AI Product Catalog | KurvaUp AI Lab',
+  title: 'AI Product Catalog',
   description:
     'Explore purpose-built AI engines for project controls, EVM cost analysis, schedule delay risk prediction, and field quality inspection.',
 }
 
 export default function ProductsPage() {
   return (
-    <main className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
-      <div className="flex items-center justify-between">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 transition"
-        >
-          <ArrowLeft size={14} />
-          <span>Back to Home</span>
-        </Link>
-        <span className="badge">
-          <Sparkles size={12} className="text-indigo-500" />
-          <span>{products.length} Active Engines</span>
-        </span>
-      </div>
-
-      <div className="mt-6 max-w-2xl">
-        <p className="font-mono text-xs font-bold uppercase tracking-wider text-indigo-600">
-          OPERATIONAL SUITE
-        </p>
-        <h1 className="mt-2 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
-          AI Product Catalog
-        </h1>
-        <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-          Industrial-grade decision support engines built specifically for EPC teams, schedulers, project controls managers, and site directors.
-        </p>
-      </div>
-
+    <main id="main-content" className="shell py-[clamp(48px,6vw,96px)] text-lg">
+      <h1 className="display text-[clamp(40px,5.4vw,80px)]">Products</h1>
+      <p className="mt-6 max-w-[34em] text-[clamp(18px,1.5vw,21px)]">
+        Decision support built for EPC teams, schedulers, project controls managers and site directors.
+      </p>
       <ProductCatalogClient products={products} />
     </main>
   )

@@ -44,12 +44,6 @@ export function TrendChart({
         role="img"
         aria-label="Daily usage trend"
       >
-        <defs>
-          <linearGradient id="trend-fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#4F46E5" stopOpacity="0.2" />
-            <stop offset="100%" stopColor="#0891B2" stopOpacity="0" />
-          </linearGradient>
-        </defs>
 
         {[0.25, 0.5, 0.75, 1].map((f) => (
           <line
@@ -63,13 +57,13 @@ export function TrendChart({
           />
         ))}
 
-        {area && <path d={area} fill="url(#trend-fill)" />}
+        {area && <path d={area} fill="#ffc700" />}
 
         {path && (
           <path
             d={path}
             fill="none"
-            stroke="#4F46E5"
+            stroke="#000"
             strokeWidth="3"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -83,7 +77,7 @@ export function TrendChart({
             cy={p.y}
             r="3.5"
             fill="#FFFFFF"
-            stroke="#4F46E5"
+            stroke="#000"
             strokeWidth="2.5"
           />
         ))}
